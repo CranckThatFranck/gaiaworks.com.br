@@ -118,7 +118,60 @@ export const LEGAL = {
   privacyPath: '/privacidade/',
   termsPath: '/termos/',
   updatedAt: '2 de dezembro de 2026',
-  /** Placeholders até o Francisco confirmar no console do Google. */
-  oauthAppName: 'Gaia Works',
-  oauthContactEmail: 'contato@gaiaworks.com.br',
+  /** Confirmado por Francisco + DevOpsito (Google Auth Platform). */
+  oauthAppName: 'OpenClaw Gaia Works',
+  oauthContactEmail: 'matilhadagaia@gmail.com',
+  revokeUrl: 'https://myaccount.google.com/permissions',
+  /** Escopos autorizados na tela de consentimento, por classificação do Google. */
+  scopeGroups: [
+    {
+      level: 'Restrito (restricted)',
+      scopes: ['gmail.modify', 'gmail.send', 'gmail.labels', 'drive'],
+    },
+    {
+      level: 'Sensível (sensitive)',
+      scopes: ['calendar', 'documents', 'spreadsheets'],
+    },
+    {
+      level: 'Não sensível (OIDC)',
+      scopes: ['openid', 'userinfo.email', 'userinfo.profile'],
+    },
+  ],
+  /** Finalidade declarada por serviço Google. */
+  purposes: [
+    {
+      service: 'Gmail',
+      scopes: 'gmail.modify · gmail.send · gmail.labels',
+      purpose:
+        'Ler as mensagens necessárias para executar a tarefa pedida, redigir e enviar e-mails em seu nome quando você solicitar e organizar rótulos e pastas.',
+    },
+    {
+      service: 'Google Drive',
+      scopes: 'drive',
+      purpose:
+        'Localizar, abrir, criar e organizar arquivos e pastas que você indicar durante a tarefa.',
+    },
+    {
+      service: 'Google Docs',
+      scopes: 'documents',
+      purpose: 'Ler, criar e editar documentos solicitados por você.',
+    },
+    {
+      service: 'Google Sheets',
+      scopes: 'spreadsheets',
+      purpose: 'Ler, criar e editar planilhas solicitadas por você.',
+    },
+    {
+      service: 'Google Agenda',
+      scopes: 'calendar',
+      purpose:
+        'Consultar calendários e eventos, verificar disponibilidade e criar ou ajustar compromissos quando pedido.',
+    },
+    {
+      service: 'Identidade (OIDC)',
+      scopes: 'openid · userinfo.email · userinfo.profile',
+      purpose:
+        'Identificar a conta autorizada (identificador, nome, e-mail e foto de perfil) para autenticar a conexão.',
+    },
+  ],
 } as const;

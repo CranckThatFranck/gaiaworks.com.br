@@ -8,7 +8,8 @@ export const TermosPage = () => (
   >
     <p className="text-sm text-gray-400">
       <strong>Serviço:</strong> {LEGAL.oauthAppName} (Serviço), operado por Gaia Works. ·{' '}
-      <strong>Nome no OAuth Consent Screen:</strong> <em>[NOME EXATO NO OAUTH CONSENT SCREEN — a confirmar]</em>
+      <strong>Nome no OAuth Consent Screen:</strong> {LEGAL.oauthAppName} ·{' '}
+      <strong>Contato:</strong> {LEGAL.oauthContactEmail}
     </p>
     <p className="text-sm text-gray-400">
       <strong>Fornecedor:</strong> {GAIA.legalName} — CNPJ {GAIA.cnpj}
@@ -43,14 +44,21 @@ export const TermosPage = () => (
       para violar direitos de terceiros, para envio de spam ou para contornar controles de segurança do Google.
     </p>
 
-    <h2>5. Permissões e revogação</h2>
+    <h2>5. Permissões, escopos e revogação</h2>
+    <p>
+      O Serviço solicita apenas os escopos necessários para as tarefas que você pedir: <code>gmail.modify</code>,{' '}
+      <code>gmail.send</code>, <code>gmail.labels</code>, <code>drive</code> (restritos), <code>calendar</code>,{' '}
+      <code>documents</code>, <code>spreadsheets</code> (sensíveis) e <code>openid</code>, <code>userinfo.email</code>,{' '}
+      <code>userinfo.profile</code> (identidade). A finalidade de cada um está descrita na{' '}
+      <a href={LEGAL.privacyPath}>Política de Privacidade</a>.
+    </p>
     <p>
       Você pode revogar o acesso a qualquer momento em{' '}
       <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
         myaccount.google.com/permissions
       </a>
-      . A revogação é imediata e interrompe novos acessos. Permissões já utilizadas não podem ser desfeitas
-      retroativamente.
+      . A revogação é imediata e interrompe novos acessos; os tokens OAuth guardados para aquela conta são apagados
+      dos nossos servidores. Permissões já utilizadas não podem ser desfeitas retroativamente.
     </p>
 
     <h2>6. Serviços de terceiros</h2>

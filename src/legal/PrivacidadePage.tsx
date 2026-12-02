@@ -8,7 +8,7 @@ export const PrivacidadePage = () => (
   >
     <p className="text-sm text-gray-400">
       <strong>Serviço:</strong> {LEGAL.oauthAppName} (Serviço), operado por Gaia Works. ·{' '}
-      <strong>Nome no OAuth Consent Screen:</strong> <em>[NOME EXATO NO OAUTH CONSENT SCREEN — a confirmar]</em>
+      <strong>Nome no OAuth Consent Screen:</strong> {LEGAL.oauthAppName}
     </p>
     <p className="text-sm text-gray-400">
       <strong>Controlador:</strong> {GAIA.legalName} — CNPJ {GAIA.cnpj} · <strong>Endereço:</strong> {GAIA.address} ·{' '}
@@ -27,8 +27,42 @@ export const PrivacidadePage = () => (
 
     <h2>2. Dados que acessamos</h2>
     <p>
-      Mediante consentimento na tela do Google, podemos acessar:
+      Mediante consentimento na tela do Google, o Serviço solicita os escopos abaixo. Cada permissão só é usada para
+      executar a tarefa que você pedir, dentro da sua própria conta.
     </p>
+
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-white/10">
+      <table className="w-full text-sm text-left">
+        <thead className="bg-white/[0.04] text-gray-300">
+          <tr>
+            <th className="px-4 py-3 font-semibold">Serviço Google</th>
+            <th className="px-4 py-3 font-semibold">Escopos</th>
+            <th className="px-4 py-3 font-semibold">Finalidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          {LEGAL.purposes.map((item) => (
+            <tr key={item.service} className="border-t border-white/5 align-top">
+              <td className="px-4 py-3 text-white whitespace-nowrap">{item.service}</td>
+              <td className="px-4 py-3 text-gray-400 font-mono text-xs">{item.scopes}</td>
+              <td className="px-4 py-3 text-gray-300">{item.purpose}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p className="text-sm text-gray-400">Classificação dos escopos conforme o Google:</p>
+    <ul>
+      {LEGAL.scopeGroups.map((group) => (
+        <li key={group.level}>
+          <strong>{group.level}:</strong>{' '}
+          <span className="font-mono text-xs text-gray-300">{group.scopes.join(', ')}</span>
+        </li>
+      ))}
+    </ul>
+
+    <p>Além dos escopos acima, podemos acessar:</p>
     <ul>
       <li>
         <strong>Identidade básica</strong> — identificador da Conta Google (sub), nome, e-mail e URL da foto de perfil
@@ -135,9 +169,12 @@ export const PrivacidadePage = () => (
     </ul>
     <p>
       A revogação do acesso interrompe imediatamente a capacidade do Serviço de ler ou gravar na sua conta Google.
-      Revogar não apaga automaticamente dados já tratados; para isso, use o pedido de exclusão acima. Direitos previstos
-      na LGPD (art. 18) e, quando aplicável, no GDPR/UK GDPR permanecem assegurados. Você também pode apresentar
-      reclamação à ANPD (www.gov.br/anpd) ou à autoridade de proteção de dados do seu país.
+      Ao revogar, os <strong>tokens OAuth (access e refresh) associados àquela conta são apagados</strong> dos nossos
+      servidores, e o conteúdo acessado deixa de existir (ele não é armazenado de forma persistente). Para solicitar
+      também a exclusão de registros técnicos e de atendimento ligados à sua conta, basta pedir pelo e-mail{' '}
+      {LEGAL.oauthContactEmail} — concluímos em até 15 dias corridos. Direitos previstos na LGPD (art. 18) e, quando
+      aplicável, no GDPR/UK GDPR permanecem assegurados. Você também pode apresentar reclamação à ANPD (www.gov.br/anpd)
+      ou à autoridade de proteção de dados do seu país.
     </p>
 
     <h2>9. Alterações</h2>
