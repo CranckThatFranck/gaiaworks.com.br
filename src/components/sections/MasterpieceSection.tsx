@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { GlassCard } from '../ui/GlassCard';
 import { ShieldCheck, WifiOff, HeartHandshake, TrendingUp, Smartphone, Database, Globe, Cpu, CheckCircle } from 'lucide-react';
 
-import coverImg from '../../assets/negócio de bolso - logo (Capa para Facebook).jpg';
+import { NDB } from '../../content/site';
 
 export const MasterpieceSection: React.FC = () => {
   const differentials = [
@@ -21,12 +21,7 @@ export const MasterpieceSection: React.FC = () => {
     { icon: <Cpu className="w-5 h-5" />, label: "IA", tech: "Arquitetura complexa ágil com suporte de IA" },
   ];
 
-  const features = [
-    "Controle de Fiados e Estoque",
-    "Recibos Profissionais via WhatsApp",
-    "CRM e Fidelidade",
-    "Dashboard de Inteligência com Mapa de Calor"
-  ];
+  const features = NDB.highlights.map((item) => `${item.title} — ${item.desc}`);
 
   return (
     <section className="relative py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden">
@@ -46,12 +41,35 @@ export const MasterpieceSection: React.FC = () => {
           <div className="relative inline-block rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(59,130,246,0.3)] group">
             <div className="absolute inset-0 bg-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <img 
-              src={coverImg} 
-              alt="Capa Negócio de Bolso" 
-              className="w-full max-w-2xl mx-auto transform group-hover:scale-105 transition-transform duration-700 ease-out"
+              src={NDB.logo} 
+              alt="Logotipo do Negócio de Bolso" 
+              className="w-full max-w-md mx-auto p-8 transform group-hover:scale-105 transition-transform duration-700 ease-out"
             />
           </div>
         </motion.div>
+      </div>
+
+      {/* Galeria de produto — troca de imagens em src/content/site.ts */}
+      <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto mb-24 relative z-10">
+        {NDB.gallery.map((shot) => (
+          <motion.div
+            key={shot.src}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="group relative rounded-2xl overflow-hidden border border-white/5 bg-white/[0.03]"
+          >
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              className="w-full h-48 object-contain p-6 group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#05050A] to-transparent">
+              <p className="text-xs uppercase tracking-[0.2em] text-gray-400">{shot.caption}</p>
+            </div>
+          </motion.div>
+        ))}
       </div>
 
       {/* Manifesto */}
