@@ -1,103 +1,101 @@
 import { LegalLayout } from './LegalLayout';
-import { GAIA, NDB, MALI_THAI } from '../content/site';
+import { GAIA, LEGAL } from '../content/site';
 
 export const TermosPage = () => (
   <LegalLayout
-    title="Termos de Uso"
-    intro={`As regras para usar o site da ${GAIA.name} e os nossos produtos, incluindo o ${NDB.name} e o ${MALI_THAI.name}.`}
+    title="Termos de Serviço — Integração com Serviços Google"
+    intro="As regras para autorizar a conexão da sua Conta Google ao Serviço Gaia Works."
   >
+    <p className="text-sm text-gray-400">
+      <strong>Serviço:</strong> {LEGAL.oauthAppName} (Serviço), operado por Gaia Works. ·{' '}
+      <strong>Nome no OAuth Consent Screen:</strong> <em>[NOME EXATO NO OAUTH CONSENT SCREEN — a confirmar]</em>
+    </p>
+    <p className="text-sm text-gray-400">
+      <strong>Fornecedor:</strong> {GAIA.legalName} — CNPJ {GAIA.cnpj}
+    </p>
+
     <h2>1. Aceitação</h2>
     <p>
-      Ao criar uma conta ou usar qualquer produto da {GAIA.name}, você concorda com estes Termos e com a nossa Política de
-      Privacidade. Se não concordar, não utilize os serviços.
+      Ao autorizar a conexão da sua Conta Google ao Serviço, você declara que leu e concorda com estes Termos e com a
+      nossa{' '}
+      <a href={LEGAL.privacyPath}>Política de Privacidade</a>. Se não concordar, não autorize a conexão.
     </p>
 
-    <h2>2. Quem pode usar</h2>
+    <h2>2. Elegibilidade</h2>
     <p>
-      Os serviços são destinados a pessoas físicas maiores de 18 anos, MEIs, autônomos e empresas regularmente
-      constituídas. Ao se cadastrar, você declara que as informações fornecidas são verdadeiras e que tem poderes para
-      representar o negócio informado.
+      O Serviço é destinado a pessoas com 18 anos ou mais, com plena capacidade civil, e a contas Google sob sua
+      responsabilidade legal. O acesso é restrito a usuários previamente autorizados pela Gaia Works; não há cadastro
+      público.
     </p>
 
-    <h2>3. Descrição dos serviços</h2>
-    <ul>
-      <li>
-        <strong>{NDB.name}:</strong> aplicativo de gestão para pequenos negócios, com PDV offline-first, controle de
-        estoque, fiados, cobrança por WhatsApp, PIX, relatórios e recursos de inteligência artificial.
-      </li>
-      <li>
-        <strong>{MALI_THAI.name}:</strong> produto em desenvolvimento, voltado ao aprendizado de tailandês. Funcionalidades,
-        preços e data de lançamento podem mudar até a versão comercial.
-      </li>
-      <li>
-        <strong>Site institucional:</strong> conteúdo informativo sobre a empresa e seus produtos.
-      </li>
-    </ul>
-
-    <h2>4. Conta e segurança</h2>
+    <h2>3. O que o Serviço faz</h2>
     <p>
-      Você é responsável por manter a confidencialidade da sua senha e por todas as atividades realizadas na sua conta.
-      Comunique imediatamente qualquer uso não autorizado para {GAIA.contactEmail}.
+      O Serviço conecta sua Conta Google a um ambiente de agente de IA para executar as tarefas que você solicitar —
+      leitura e redação de e-mails, gestão de agenda, organização de arquivos e edição de documentos. O Serviço atua sob
+      demanda: nada é executado sem uma solicitação sua.
     </p>
 
-    <h2>5. Planos, pagamentos e cancelamento</h2>
-    <ul>
-      <li>O plano gratuito é oferecido com limites de uso descritos no próprio aplicativo;</li>
-      <li>Planos pagos são cobrados de forma recorrente (mensal ou anual) pelo meio de pagamento escolhido;</li>
-      <li>O cancelamento pode ser feito a qualquer momento e vale a partir do fim do período já pago;</li>
-      <li>Não há reembolso proporcional por período não utilizado, salvo quando exigido pelo Código de Defesa do Consumidor;</li>
-      <li>Os preços podem ser reajustados com aviso prévio de 30 dias.</li>
-    </ul>
-
-    <h2>6. Uso aceitável</h2>
-    <p>Você concorda em não:</p>
-    <ul>
-      <li>Usar os serviços para atividades ilegais, fraudulentas ou que violem direitos de terceiros;</li>
-      <li>Tentar acessar áreas restritas, contas de outros usuários ou a infraestrutura do serviço;</li>
-      <li>Realizar engenharia reversa, cópia ou revenda não autorizada do software;</li>
-      <li>Sobrecarregar os serviços com automações abusivas ou envio de conteúdo malicioso.</li>
-    </ul>
-    <p>O descumprimento pode levar à suspensão ou encerramento da conta, sem prejuízo das medidas legais cabíveis.</p>
-
-    <h2>7. Seus dados e conteúdo</h2>
+    <h2>4. Suas responsabilidades</h2>
     <p>
-      Todo o conteúdo que você cadastra (produtos, clientes, vendas, mensagens) pertence a você. Concedemos a nós apenas a
-      licença necessária para armazenar, processar e sincronizar esses dados com a finalidade de operar o serviço. Você é
-      o controlador dos dados pessoais dos seus clientes e deve tratá-los conforme a LGPD.
+      Manter a segurança da sua Conta Google e dos dispositivos que acessam o Serviço; autorizar apenas as permissões que
+      deseja conceder, ciente de que o Serviço só consegue executar o que foi autorizado; revisar as ações sensíveis
+      antes de confirmá-las (por exemplo, envio de e-mails e exclusão de arquivos); não usar o Serviço para fins ilícitos,
+      para violar direitos de terceiros, para envio de spam ou para contornar controles de segurança do Google.
+    </p>
+
+    <h2>5. Permissões e revogação</h2>
+    <p>
+      Você pode revogar o acesso a qualquer momento em{' '}
+      <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+        myaccount.google.com/permissions
+      </a>
+      . A revogação é imediata e interrompe novos acessos. Permissões já utilizadas não podem ser desfeitas
+      retroativamente.
+    </p>
+
+    <h2>6. Serviços de terceiros</h2>
+    <p>
+      O Serviço depende das APIs do Google e de provedores de nuvem e de modelos de IA. O uso das APIs do Google está
+      sujeito aos Termos de Serviço do Google e às políticas aplicáveis. Não respondemos por indisponibilidades,
+      alterações ou decisões desses terceiros fora do nosso controle.
+    </p>
+
+    <h2>7. Isenções e limitações</h2>
+    <p>
+      O Serviço é fornecido no estado em que se encontra e conforme disponível. Respostas geradas por inteligência
+      artificial podem conter erros e devem ser revisadas por você antes de qualquer uso que produza efeitos jurídicos,
+      financeiros ou comerciais. Na extensão permitida pela lei, não respondemos por danos indiretos, lucros cessantes ou
+      perda de dados decorrentes do uso do Serviço. Nada nestes Termos exclui ou limita responsabilidades que a lei não
+      permite excluir ou limitar, nem os direitos obrigatórios do consumidor previstos no Código de Defesa do Consumidor.
     </p>
 
     <h2>8. Propriedade intelectual</h2>
     <p>
-      O software, a marca, o design e os textos da {GAIA.name} são protegidos por direitos autorais e de propriedade
-      industrial. Nenhuma disposição destes Termos transfere esses direitos a você.
+      O Serviço, seus componentes e sua documentação pertencem à Gaia Works ou a seus licenciantes. Você mantém a
+      titularidade integral do conteúdo da sua Conta Google.
     </p>
 
-    <h2>9. Disponibilidade e suporte</h2>
+    <h2>9. Suspensão e encerramento</h2>
     <p>
-      Trabalhamos para manter o serviço disponível de forma contínua, mas podemos realizar manutenções programadas ou
-      emergenciais. O suporte é prestado por e-mail em {GAIA.contactEmail}, em dias úteis.
+      Podemos suspender ou encerrar o acesso em caso de violação destes Termos, exigência legal ou risco à segurança de
+      usuários e do Serviço, com aviso prévio quando razoável.
     </p>
 
-    <h2>10. Limitação de responsabilidade</h2>
+    <h2>10. Alterações</h2>
     <p>
-      Na máxima extensão permitida pela lei, a {GAIA.name} não responde por lucros cessantes, perda de oportunidade ou
-      danos indiretos decorrentes do uso ou da indisponibilidade do serviço. Nada aqui exclui responsabilidades que não
-      possam ser limitadas pelo Código de Defesa do Consumidor.
+      Podemos atualizar estes Termos para refletir mudanças no Serviço ou na lei, indicando a data de vigência no topo. O
+      uso continuado após a atualização implica concordância.
     </p>
 
-    <h2>11. Alterações dos Termos</h2>
+    <h2>11. Lei aplicável e foro</h2>
     <p>
-      Podemos atualizar estes Termos. Mudanças relevantes serão comunicadas com antecedência razoável por e-mail ou dentro
-      do aplicativo. O uso continuado após a atualização significa concordância com a nova versão.
+      Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da comarca de Palhoça -
+      SC, sem prejuízo do foro do domicílio do consumidor quando aplicável.
     </p>
 
-    <h2>12. Legislação e foro</h2>
+    <h2>12. Contato</h2>
     <p>
-      Estes Termos são regidos pelas leis brasileiras. Fica eleito o foro da comarca de Palhoça/SC para resolver
-      controvérsias, ressalvado o direito do consumidor de demandar no seu domicílio.
+      Gaia Works — CNPJ {GAIA.cnpj} · E-mail: {LEGAL.oauthContactEmail}
     </p>
-
-    <h2>13. Contato</h2>
-    <p>Dúvidas, reclamações ou solicitações: {GAIA.contactEmail}.</p>
   </LegalLayout>
 );

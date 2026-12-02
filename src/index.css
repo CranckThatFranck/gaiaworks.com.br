@@ -7,6 +7,13 @@
   --color-lux-blue-dark: #1e3a8a;
   --color-lux-blue-light: #3b82f6;
   --color-platinum: #d1d5db;
+
+  /* Rebrand 2026 (Negócio de Bolso / kit-final) */
+  --color-obsidian: #09090b;
+  --color-obsidian-soft: #141417;
+  --color-obsidian-line: #2a2a32;
+  --color-offwhite: #f8f9fa;
+  --color-emerald: #10b981;
   
   --font-sans: 'Inter', 'Outfit', sans-serif;
 }

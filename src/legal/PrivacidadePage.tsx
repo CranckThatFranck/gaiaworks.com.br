@@ -1,108 +1,155 @@
 import { LegalLayout } from './LegalLayout';
-import { GAIA, NDB, MALI_THAI } from '../content/site';
+import { GAIA, LEGAL } from '../content/site';
 
 export const PrivacidadePage = () => (
   <LegalLayout
-    title="Política de Privacidade"
-    intro={`Como a ${GAIA.name} trata os seus dados nos sites, no aplicativo ${NDB.name} e nos produtos em desenvolvimento como o ${MALI_THAI.name}.`}
+    title="Política de Privacidade — Integração com Serviços Google"
+    intro="Como o Serviço Gaia Works trata os dados acessados mediante a sua autorização na tela de consentimento do Google."
   >
-    <h2>1. Quem somos</h2>
-    <p>
-      A {GAIA.name} é uma empresa brasileira de software sediada em Palhoça/SC, responsável pelos produtos {NDB.name},
-      {' '}{MALI_THAI.name} e pelos sites gaiaworks.com.br, negociodebolso.com e malithai.online. Para fins da Lei Geral de
-      Proteção de Dados (Lei nº 13.709/2018 — LGPD), atuamos como controladora dos dados pessoais descritos abaixo.
+    <p className="text-sm text-gray-400">
+      <strong>Serviço:</strong> {LEGAL.oauthAppName} (Serviço), operado por Gaia Works. ·{' '}
+      <strong>Nome no OAuth Consent Screen:</strong> <em>[NOME EXATO NO OAUTH CONSENT SCREEN — a confirmar]</em>
+    </p>
+    <p className="text-sm text-gray-400">
+      <strong>Controlador:</strong> {GAIA.legalName} — CNPJ {GAIA.cnpj} · <strong>Endereço:</strong> {GAIA.address} ·{' '}
+      <strong>Contato:</strong> {LEGAL.oauthContactEmail} · <strong>Encarregado (DPO):</strong> {GAIA.dpo}
     </p>
 
-    <h2>2. Quais dados coletamos</h2>
-    <h3>2.1 Dados de conta</h3>
-    <ul>
-      <li>Nome, e-mail e senha (armazenada com hash, nunca em texto puro);</li>
-      <li>Dados do negócio informados por você: nome fantasia, CNPJ/CPF, endereço e telefone;</li>
-      <li>Quando você entra com o Google, recebemos apenas o identificador da conta, nome e e-mail.</li>
-    </ul>
-    <h3>2.2 Dados de uso dos produtos</h3>
-    <ul>
-      <li>Registros de vendas, produtos, clientes, fiados e agenda que você cria dentro do aplicativo;</li>
-      <li>Informações técnicas de funcionamento: versão do app, modelo do aparelho, sistema operacional e logs de erro;</li>
-      <li>Endereço IP e data/hora de acesso, para segurança e prevenção a fraude.</li>
-    </ul>
-    <h3>2.3 Dados de navegação no site</h3>
+    <h2>1. O que é este serviço</h2>
     <p>
-      Utilizamos apenas os cookies e o armazenamento local estritamente necessários para manter a sessão e as preferências
-      de tema. Não usamos cookies de publicidade de terceiros neste site.
+      O Serviço é um assistente de automação e produtividade operado pela Gaia Works que, mediante autorização expressa
+      do próprio titular, conecta uma conta Google a um ambiente de agente de IA (OpenClaw) para executar tarefas
+      solicitadas pelo usuário — como consultar e redigir e-mails, verificar e criar eventos de agenda, localizar e
+      organizar arquivos e editar documentos. O Serviço não é oferecido ao público em geral: o acesso é restrito a
+      contas previamente autorizadas pelo responsável pela operação. Não há cadastro aberto, publicidade, nem
+      comercialização de dados.
     </p>
 
-    <h2>3. Para que usamos os dados</h2>
-    <ul>
-      <li>Fornecer e operar os produtos contratados, incluindo sincronização e backup;</li>
-      <li>Autenticar o acesso e proteger a sua conta;</li>
-      <li>Enviar comunicações operacionais (recuperação de senha, avisos de segurança, cobrança);</li>
-      <li>Cumprir obrigações legais, fiscais e regulatórias;</li>
-      <li>Melhorar o produto a partir de métricas agregadas e anônimas de uso.</li>
-    </ul>
-
-    <h2>4. Bases legais</h2>
+    <h2>2. Dados que acessamos</h2>
     <p>
-      Tratamos dados com base na execução de contrato (art. 7º, V), no cumprimento de obrigação legal (art. 7º, II),
-      no legítimo interesse para segurança e melhoria do serviço (art. 7º, IX) e, quando necessário, no seu consentimento
-      (art. 7º, I), que pode ser revogado a qualquer momento.
+      Mediante consentimento na tela do Google, podemos acessar:
     </p>
-
-    <h2>5. Com quem compartilhamos</h2>
-    <p>Não vendemos dados pessoais. Compartilhamos apenas com operadores necessários para o serviço funcionar:</p>
     <ul>
-      <li>Provedores de infraestrutura em nuvem e banco de dados;</li>
-      <li>Serviços de envio de e-mail transacional;</li>
-      <li>Processadores de pagamento, quando você contrata um plano pago;</li>
-      <li>Autoridades públicas, quando houver requisição legal.</li>
+      <li>
+        <strong>Identidade básica</strong> — identificador da Conta Google (sub), nome, e-mail e URL da foto de perfil
+        (escopos <code>openid</code>, <code>email</code>, <code>profile</code>);
+      </li>
+      <li>
+        <strong>Gmail</strong> — cabeçalhos, corpo e anexos das mensagens necessárias para executar a tarefa solicitada,
+        além de permissão para redigir, enviar e organizar mensagens quando expressamente pedido;
+      </li>
+      <li>
+        <strong>Google Agenda</strong> — lista de calendários, eventos, horários e participantes, para consulta e criação
+        de compromissos;
+      </li>
+      <li>
+        <strong>Google Drive, Docs e Sheets</strong> — arquivos e documentos acessados por solicitação do usuário, para
+        leitura, criação e edição.
+      </li>
     </ul>
     <p>
-      Alguns desses provedores podem processar dados fora do Brasil. Nesses casos, exigimos cláusulas contratuais de
-      proteção e transferência internacional compatíveis com a LGPD.
+      <strong>Tokens de acesso:</strong> armazenamos os tokens OAuth (access e refresh) de forma criptografada, em
+      servidores controlados pela Gaia Works, exclusivamente para manter a conexão autorizada funcionando. O usuário pode
+      revogá-los a qualquer momento.
     </p>
-
-    <h2>6. Por quanto tempo guardamos</h2>
     <p>
-      Mantemos os dados enquanto a sua conta estiver ativa. Após o encerramento, os dados são eliminados em até 90 dias,
-      ressalvados os registros que a lei obriga a guardar (por exemplo, documentos fiscais), que seguem os prazos legais.
+      <strong>Registros técnicos:</strong> endereço IP, data e hora de acesso, versão do serviço e eventos de erro, para
+      segurança, diagnóstico e cumprimento de obrigações legais de guarda de registros.
+    </p>
+    <p>
+      Não acessamos contatos, fotos, histórico de localização ou dados de pagamento. Não coletamos dados pessoais
+      sensíveis de forma intencional.
     </p>
 
-    <h2>7. Seus direitos</h2>
-    <p>Você pode, a qualquer momento, solicitar:</p>
+    <h2>3. Como usamos os dados</h2>
+    <p>
+      Usamos os dados acessados exclusivamente para executar as ações que o próprio usuário solicita ao Serviço, dentro
+      da conta dele. Não utilizamos dados do Google para publicidade, retargeting ou criação de perfis comerciais; venda,
+      aluguel ou transferência a corretores de dados; treinamento de modelos de IA; ou qualquer finalidade não
+      relacionada à tarefa solicitada.
+    </p>
+
+    <h2>4. Uso Limitado (Google API Services User Data Policy)</h2>
+    <p>
+      O uso e a transferência, pelo Serviço, de informações recebidas das APIs do Google seguem a Política de Dados do
+      Usuário dos Serviços de API do Google, incluindo os requisitos de Uso Limitado (Limited Use). Em cumprimento a
+      esses requisitos, declaramos que:
+    </p>
     <ul>
-      <li>Confirmação de que tratamos seus dados e acesso a eles;</li>
-      <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
-      <li>Anonimização, bloqueio ou eliminação de dados desnecessários;</li>
-      <li>Portabilidade dos dados a outro fornecedor;</li>
-      <li>Informação sobre compartilhamentos realizados;</li>
-      <li>Revogação do consentimento.</li>
+      <li>
+        (i) os dados do Google são usados apenas para fornecer ou melhorar funcionalidades visíveis e voltadas ao
+        usuário, relacionadas às tarefas que ele próprio solicita;
+      </li>
+      <li>
+        (ii) não transferimos dados do Google a terceiros, exceto quando necessário para fornecer ou melhorar essas
+        funcionalidades, em cumprimento de exigência legal, ou com consentimento específico do usuário;
+      </li>
+      <li>(iii) não usamos dados do Google para publicidade;</li>
+      <li>
+        (iv) não permitimos que seres humanos leiam esses dados, exceto quando o usuário der consentimento explícito para
+        um caso específico, quando necessário por motivo de segurança, ou para cumprir obrigação legal.
+      </li>
+    </ul>
+
+    <h2>5. Compartilhamento</h2>
+    <p>
+      Não vendemos nem alugamos dados. Compartilhamos apenas com: Google LLC (provedor das APIs e da infraestrutura, para
+      autenticação e execução das operações solicitadas); provedores de nuvem e de modelos de IA contratados pela Gaia
+      Works (operadores, com o conteúdo mínimo necessário à tarefa); e autoridades públicas, conforme a lei. Todos os
+      operadores estão vinculados por obrigações contratuais de confidencialidade e segurança.
+    </p>
+
+    <h2>6. Segurança</h2>
+    <p>
+      Adotamos medidas técnicas e administrativas razoáveis, incluindo criptografia em trânsito (HTTPS/TLS), criptografia
+      dos tokens de acesso em repouso, validação dos tokens de identidade no servidor antes de qualquer leitura ou
+      gravação, e acesso restrito ao ambiente de operação.
+    </p>
+
+    <h2>7. Retenção</h2>
+    <ul>
+      <li><strong>Tokens OAuth:</strong> enquanto a conexão estiver autorizada, apagados após revogação.</li>
+      <li>
+        <strong>Conteúdo acessado:</strong> não é armazenado de forma persistente; permanece apenas em memória durante a
+        execução da tarefa, salvo quando o próprio usuário pedir para criar ou salvar algo na conta dele.
+      </li>
+      <li>
+        <strong>Registros técnicos de acesso:</strong> 6 meses, conforme o art. 15 do Marco Civil da Internet (ou mais,
+        por ordem judicial).
+      </li>
+      <li><strong>Mensagens de atendimento:</strong> até 2 anos após o encerramento.</li>
+    </ul>
+
+    <h2>8. Seus direitos e revogação</h2>
+    <p>Você pode, a qualquer momento:</p>
+    <ul>
+      <li>
+        revogar o acesso do Serviço à sua Conta Google em{' '}
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+          myaccount.google.com/permissions
+        </a>
+        ;
+      </li>
+      <li>solicitar acesso, correção, portabilidade ou exclusão dos dados pelo e-mail {LEGAL.oauthContactEmail};</li>
+      <li>excluir a conexão e os dados associados pelo mesmo e-mail, com conclusão em até 15 dias corridos.</li>
     </ul>
     <p>
-      Basta escrever para {GAIA.contactEmail}. Respondemos em até 15 dias.
+      A revogação do acesso interrompe imediatamente a capacidade do Serviço de ler ou gravar na sua conta Google.
+      Revogar não apaga automaticamente dados já tratados; para isso, use o pedido de exclusão acima. Direitos previstos
+      na LGPD (art. 18) e, quando aplicável, no GDPR/UK GDPR permanecem assegurados. Você também pode apresentar
+      reclamação à ANPD (www.gov.br/anpd) ou à autoridade de proteção de dados do seu país.
     </p>
 
-    <h2>8. Segurança</h2>
+    <h2>9. Alterações</h2>
     <p>
-      Adotamos criptografia em trânsito (TLS), senhas com hash, controle de acesso por perfil, registro de auditoria e
-      backups periódicos. Nenhum sistema é imune a incidentes; caso ocorra um incidente relevante, comunicaremos os
-      titulares e a ANPD conforme a lei.
+      Podemos atualizar esta política para refletir mudanças no Serviço, na lei ou nos fornecedores. A data de vigência
+      fica no topo da página. Mudanças relevantes serão comunicadas aos usuários autorizados.
     </p>
 
-    <h2>9. Crianças e adolescentes</h2>
+    <h2>10. Contato</h2>
     <p>
-      Os produtos da {GAIA.name} são destinados a maiores de 18 anos que exerçam atividade profissional. Não coletamos
-      intencionalmente dados de menores de idade.
-    </p>
-
-    <h2>10. Alterações desta política</h2>
-    <p>
-      Podemos atualizar este documento para refletir mudanças no produto ou na lei. A data de “última atualização” no
-      topo sempre indica a versão vigente; mudanças relevantes serão comunicadas por e-mail ou dentro do aplicativo.
-    </p>
-
-    <h2>11. Contato</h2>
-    <p>
-      Encarregado de dados (DPO): {GAIA.contactEmail}. Endereço: Palhoça/SC, Brasil.
+      Gaia Works — {GAIA.legalName} — CNPJ {GAIA.cnpj} · {GAIA.address} · E-mail: {LEGAL.oauthContactEmail} · DPO:{' '}
+      francisco@negociodebolso.com
     </p>
   </LegalLayout>
 );
