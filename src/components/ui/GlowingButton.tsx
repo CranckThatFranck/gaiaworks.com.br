@@ -3,7 +3,10 @@ import type { ComponentProps } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
 
-export interface GlowingButtonProps extends ComponentProps<typeof motion.button> {
+type MotionButtonProps = ComponentProps<typeof motion.button>;
+type MotionAnchorProps = ComponentProps<typeof motion.a>;
+
+export interface GlowingButtonProps extends Omit<MotionButtonProps, 'ref'> {
   href?: string;
   className?: string;
   target?: string;
@@ -12,7 +15,6 @@ export interface GlowingButtonProps extends ComponentProps<typeof motion.button>
 
 export const GlowingButton = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, GlowingButtonProps>(
   ({ className, children, href, ...props }, ref) => {
-    
     const baseClasses = cn(
       "relative inline-flex items-center justify-center px-8 py-4 font-semibold text-white transition-all duration-300 rounded-full",
       "bg-gradient-to-r from-blue-700 to-blue-500",
@@ -26,12 +28,14 @@ export const GlowingButton = React.forwardRef<HTMLButtonElement | HTMLAnchorElem
     );
 
     if (href) {
+      const anchorProps = props as unknown as MotionAnchorProps;
+
       return (
         <motion.a
-          ref={ref as any}
+          ref={ref as React.Ref<HTMLAnchorElement>}
           href={href}
           className={baseClasses}
-          {...(props as any)}
+          {...anchorProps}
         >
           {innerGlow}
           <span className="relative z-10">{children as React.ReactNode}</span>
@@ -41,9 +45,9 @@ export const GlowingButton = React.forwardRef<HTMLButtonElement | HTMLAnchorElem
 
     return (
       <motion.button
-        ref={ref as any}
+        ref={ref as React.Ref<HTMLButtonElement>}
         className={baseClasses}
-        {...(props as any)}
+        {...props}
       >
         {innerGlow}
         <span className="relative z-10">{children as React.ReactNode}</span>
