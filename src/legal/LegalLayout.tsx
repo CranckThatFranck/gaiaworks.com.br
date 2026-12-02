@@ -39,8 +39,8 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({ title, intro, children
         <div className="mt-16 pt-8 border-t border-white/5 text-sm text-gray-500">
           <p>
             Dúvidas sobre este documento? Escreva para{' '}
-            <a className="text-blue-300 underline" href={`mailto:${GAIA.contactEmail}`}>
-              {GAIA.contactEmail}
+            <a className="text-blue-300 underline" href={`mailto:${LEGAL.oauthContactEmail}`}>
+              {LEGAL.oauthContactEmail}
             </a>
             .
           </p>
