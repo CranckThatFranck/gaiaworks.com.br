@@ -21,8 +21,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Âncoras: evita que o topo da seção fique atrás de barras fixas. */
-    scroll-padding-top: 6rem;
   }
   body {
     background-color: var(--color-void);
