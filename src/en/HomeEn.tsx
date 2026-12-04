@@ -48,9 +48,9 @@ export const HomeEn: React.FC = () => {
               <div className="w-36 h-36 md:w-36 md:h-36 relative shrink-0">
                 <div className="absolute inset-0 bg-blue-600 rounded-full blur-[100px] opacity-20" />
                 <picture>
-                  <source srcSet="/gaia-icon.webp" type="image/webp" />
+                  <source srcSet="/brand/gaia-icon.webp" type="image/webp" />
                   <img
-                    src="/gaia-icon.png"
+                    src="/brand/gaia-icon.png"
                     alt={t.hero.brandAlt}
                     width={224}
                     height={224}
