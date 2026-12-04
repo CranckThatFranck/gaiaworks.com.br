@@ -122,8 +122,8 @@ export const enSite = {
   },
   footer: {
     line: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brazil · Since 2023',
-    termsHref: '/terms/',
-    privacyHref: '/privacy/',
+    termsHref: '/en/termos/',
+    privacyHref: '/en/privacidade/',
     email: 'contato@gaiaworks.com.br',
   },
 } as const;
