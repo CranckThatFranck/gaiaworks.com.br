@@ -57,6 +57,8 @@ export const FoundingTeamSection: React.FC = () => {
               </React.Fragment>
             ))}
           </p>
+
+          <p className="mt-6 text-sm italic text-gray-500 leading-relaxed">{FOUNDER.closing}</p>
         </GlassCard>
       </motion.div>
     </section>
