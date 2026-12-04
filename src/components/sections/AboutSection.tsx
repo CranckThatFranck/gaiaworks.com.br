@@ -5,7 +5,7 @@ import { useContent } from '../../i18n/useContent';
 export const AboutSection: React.FC = () => {
   const { ABOUT } = useContent();
   return (
-    <section id="o-que-fazemos" className="relative py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="o-que-fazemos" className="relative py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto scroll-mt-24">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
