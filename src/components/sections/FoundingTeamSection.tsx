@@ -6,7 +6,7 @@ import { useContent } from '../../i18n/useContent';
 export const FoundingTeamSection: React.FC = () => {
   const { FOUNDER, UI } = useContent();
   return (
-    <section id="equipe-fundadora" className="relative py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="equipe-fundadora" className="relative py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto scroll-mt-24">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
