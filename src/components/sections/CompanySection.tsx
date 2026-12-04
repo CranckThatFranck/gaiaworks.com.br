@@ -1,18 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GlassCard } from '../ui/GlassCard';
-import { GAIA } from '../../content/site';
-import { FUNDING, GAIA_VISION } from '../../content/institucional';
-
-const rows = [
-  { label: 'Razão social', value: '50.643.283 JOAO FRANCISCO DE OLIVEIRA NETO' },
-  { label: 'Nome fantasia', value: GAIA.name },
-  { label: 'CNPJ', value: GAIA.cnpj },
-  { label: 'Início das atividades', value: GAIA.founded },
-  { label: 'Endereço', value: GAIA.address },
-] as const;
+import { useContent } from '../../i18n/useContent';
 
 export const CompanySection: React.FC = () => {
+  const { GAIA, FUNDING, GAIA_VISION, UI } = useContent();
+
+  const rows = [
+    { label: UI.labels.legalName, value: '50.643.283 JOAO FRANCISCO DE OLIVEIRA NETO' },
+    { label: UI.labels.tradeName, value: GAIA.name },
+    { label: UI.labels.cnpj, value: GAIA.cnpj },
+    { label: UI.labels.founded, value: GAIA.founded },
+    { label: UI.labels.address, value: GAIA.address },
+  ];
+
   return (
     <section id="empresa" className="relative py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
       <motion.div
@@ -33,14 +34,14 @@ export const CompanySection: React.FC = () => {
         </div>
 
         <GlassCard className="p-6 md:p-10">
-          <p className="text-xs uppercase tracking-[0.3em] text-blue-400 font-semibold mb-2">Pesquisa</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-blue-400 font-semibold mb-2">{UI.research}</p>
           <h3 className="text-2xl font-bold text-white mb-1">{GAIA_VISION.name}</h3>
           <p className="text-gray-400 text-sm mb-4">{GAIA_VISION.tagline}</p>
           <p className="text-gray-300 leading-relaxed font-light">{GAIA_VISION.description}</p>
         </GlassCard>
 
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-8">Empresa</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-8">{UI.companyTitle}</h2>
           <dl className="grid gap-x-10 gap-y-4 md:grid-cols-[max-content_1fr] text-gray-300">
             {rows.map((row) => (
               <React.Fragment key={row.label}>
@@ -48,13 +49,13 @@ export const CompanySection: React.FC = () => {
                 <dd className="mb-2 md:mb-0">{row.value}</dd>
               </React.Fragment>
             ))}
-            <dt className="text-gray-500 text-sm uppercase tracking-wider md:text-right md:pt-1">Telefone</dt>
+            <dt className="text-gray-500 text-sm uppercase tracking-wider md:text-right md:pt-1">{UI.labels.phone}</dt>
             <dd>
-              <a className="text-blue-300 underline hover:text-blue-200" href={`tel:${GAIA.phoneHref}`}>{GAIA.phone}</a>
+              <a className="text-blue-300 underline hover:text-blue-200" href={'tel:' + GAIA.phoneHref}>{GAIA.phone}</a>
             </dd>
-            <dt className="text-gray-500 text-sm uppercase tracking-wider md:text-right md:pt-1">E-mail</dt>
+            <dt className="text-gray-500 text-sm uppercase tracking-wider md:text-right md:pt-1">{UI.labels.email}</dt>
             <dd>
-              <a className="text-blue-300 underline hover:text-blue-200" href={`mailto:${GAIA.contactEmail}`}>{GAIA.contactEmail}</a>
+              <a className="text-blue-300 underline hover:text-blue-200" href={'mailto:' + GAIA.contactEmail}>{GAIA.contactEmail}</a>
             </dd>
           </dl>
         </div>

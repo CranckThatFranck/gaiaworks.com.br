@@ -17,7 +17,7 @@ export const GAIA = {
   founded: '2023',
   /** Ponto de contato para dados pessoais — MEI sem nomeação formal de DPO. */
   dataContact: 'Francisco Oliveira — contato@gaiaworks.com.br',
-} as const;
+};
 
 /** Negócio de Bolso — produto principal. */
 export const NDB = {
@@ -101,7 +101,7 @@ export const NDB = {
       href: 'https://play.google.com/store/apps/details?id=com.negociodebolso.app',
     },
   },
-} as const;
+};
 
 /** Mali Thai — teaser (em desenvolvimento). */
 export const MALI_THAI = {
@@ -115,7 +115,7 @@ export const MALI_THAI = {
   badge: 'Em breve na Google Play',
   microcopy: 'Por Gaia Works',
   url: 'https://malithai.online',
-} as const;
+};
 
 /** Rotas legais — exigidas pela tela de consentimento OAuth do Google. */
 export const LEGAL = {
@@ -178,4 +178,4 @@ export const LEGAL = {
         'Identificar a conta autorizada (identificador, nome, e-mail e foto de perfil) para autenticar a conexão.',
     },
   ],
-} as const;
+};
