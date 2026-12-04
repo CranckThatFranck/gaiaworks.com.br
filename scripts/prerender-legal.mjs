@@ -54,6 +54,10 @@ let ptHtml = baseHtml
   .replace(
     '<link rel="canonical" href="https://gaiaworks.com.br/" />',
     '<link rel="canonical" href="https://gaiaworks.com.br/pt/" />',
+  )
+  .replace(
+    '<meta property="og:url" content="https://gaiaworks.com.br/" />',
+    '<meta property="og:url" content="https://gaiaworks.com.br/pt/" />',
   );
 ptHtml = inject(ptHtml, 'pt');
 fs.mkdirSync(path.join('dist', 'pt'), { recursive: true });
