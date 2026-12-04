@@ -1,11 +1,13 @@
 import { ParticlesBackground } from './components/ui/ParticlesBackground';
 import { HeroSection } from './components/sections/HeroSection';
-import { MuseSection } from './components/sections/MuseSection';
-import { CreatorSection } from './components/sections/CreatorSection';
+import { AboutSection } from './components/sections/AboutSection';
+import { FoundingTeamSection } from './components/sections/FoundingTeamSection';
 import { MasterpieceSection } from './components/sections/MasterpieceSection';
 import { MaliThaiSection } from './components/sections/MaliThaiSection';
+import { CompanySection } from './components/sections/CompanySection';
 import { CTASection } from './components/sections/CTASection';
 import { GAIA, LEGAL } from './content/site';
+import { FOOTER_LINE } from './content/institucional';
 
 function App() {
   return (
@@ -14,18 +16,24 @@ function App() {
 
       <main className="relative z-10 w-full overflow-hidden">
         <HeroSection />
-        <MuseSection />
-        <CreatorSection />
+        <AboutSection />
+        <FoundingTeamSection />
         <MasterpieceSection />
         <MaliThaiSection />
+        <CompanySection />
         <CTASection />
       </main>
 
       <footer className="relative z-10 py-10 border-t border-white/5 bg-[#0a0f1a]/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm tracking-wider">
-            &copy; {new Date().getFullYear()} {GAIA.name}. Todos os direitos reservados.
-          </p>
+          <div className="text-gray-500 text-sm tracking-wider text-center md:text-left">
+            <p>{FOOTER_LINE}</p>
+            <p className="mt-1">
+              <a className="hover:text-gray-300 transition-colors" href={`tel:${GAIA.phoneHref}`}>{GAIA.phone}</a>
+              <span aria-hidden="true"> · </span>
+              <a className="hover:text-gray-300 transition-colors" href={`mailto:${GAIA.contactEmail}`}>{GAIA.contactEmail}</a>
+            </p>
+          </div>
           <nav aria-label="Links legais" className="flex items-center gap-6">
             <a
               href={LEGAL.privacyPath}

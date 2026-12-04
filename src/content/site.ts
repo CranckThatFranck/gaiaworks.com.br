@@ -12,7 +12,11 @@ export const GAIA = {
   legalName: '50.643.283 JOAO FRANCISCO DE OLIVEIRA NETO (Gaia Works)',
   cnpj: '50.643.283/0001-68',
   address: 'Rua Arcanjo Cândido da Silva 702, Praia de Fora, Palhoça - SC, CEP 88138-300, Brasil',
-  dpo: 'Francisco Oliveira — francisco@negociodebolso.com',
+  phone: '+55 48 93618-5461',
+  phoneHref: '+5548936185461',
+  founded: '2023',
+  /** Ponto de contato para dados pessoais — MEI sem nomeação formal de DPO. */
+  dataContact: 'Francisco Oliveira — francisco@negociodebolso.com',
 } as const;
 
 /** Negócio de Bolso — produto principal. */

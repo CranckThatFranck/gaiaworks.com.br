@@ -13,7 +13,7 @@ const fadeUp = {
 
 export const MasterpieceSection: React.FC = () => {
   return (
-    <section className="relative py-28 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden">
+    <section id="produtos" className="relative py-28 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden scroll-mt-24">
       {/* Glow da seção — azul Gaia sobre Obsidiana */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-blue-900 rounded-full blur-[170px] opacity-10 pointer-events-none" />
 

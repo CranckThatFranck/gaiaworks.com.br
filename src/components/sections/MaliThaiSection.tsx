@@ -4,6 +4,7 @@ import { GlassCard } from '../ui/GlassCard';
 import { GlowingButton } from '../ui/GlowingButton';
 import { Sparkles, Mic, Languages, Clock } from 'lucide-react';
 import { MALI_THAI } from '../../content/site';
+import { MALI_STATUS } from '../../content/institucional';
 
 const pillIcons = [
   <Languages key="lang" className="w-4 h-4" />,
@@ -60,6 +61,7 @@ export const MaliThaiSection: React.FC = () => {
               {MALI_THAI.badge}
             </span>
           </div>
+          <p className="text-sm text-gray-400 mt-4">{MALI_STATUS}</p>
 
           <p className="mt-8 text-xs uppercase tracking-[0.35em] text-gray-500">
             {MALI_THAI.microcopy}
