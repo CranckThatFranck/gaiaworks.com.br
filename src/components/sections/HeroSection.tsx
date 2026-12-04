@@ -22,9 +22,9 @@ export const HeroSection: React.FC = () => {
           <div className="w-40 h-40 md:w-36 md:h-36 relative group shrink-0">
             <div className="absolute inset-0 bg-blue-600 rounded-full blur-[100px] opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
             <picture>
-              <source srcSet="/gaia-icon.webp" type="image/webp" />
+              <source srcSet="/brand/gaia-icon.webp" type="image/webp" />
               <img
-                src="/gaia-icon.png"
+                src="/brand/gaia-icon.png"
                 alt="Gaia Works"
                 width={224}
                 height={224}
