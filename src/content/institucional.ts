@@ -45,6 +45,8 @@ export const FOUNDER = {
   contacts: [
     { label: 'contato@gaiaworks.com.br', href: 'mailto:contato@gaiaworks.com.br' },
   ],
+  closing:
+    'A empresa leva o nome da Gaia, a gata Azul Russo do fundador — presente na mesa desde a primeira linha de código.',
 };
 
 export const FUNDING = {

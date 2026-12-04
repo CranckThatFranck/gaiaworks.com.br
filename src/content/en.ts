@@ -57,6 +57,8 @@ export const enSite = {
     ],
     contactLabel: 'Direct contact',
     contactEmail: 'contato@gaiaworks.com.br',
+    closing:
+      "The company is named after Gaia, the founder's Russian Blue cat — at his side since the first line of code.",
   },
   products: {
     heading: 'Products',

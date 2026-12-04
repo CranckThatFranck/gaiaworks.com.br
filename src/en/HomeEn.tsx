@@ -138,6 +138,8 @@ export const HomeEn: React.FC = () => {
                 {t.team.contactEmail}
               </a>
             </p>
+
+            <p className="mt-6 text-sm italic text-gray-500 leading-relaxed">{t.team.closing}</p>
           </GlassCard>
         </Section>
 
