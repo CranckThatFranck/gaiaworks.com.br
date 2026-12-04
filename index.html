@@ -1,34 +1,34 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/ic_wallet_icon_dark_512.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gaia Works — estúdio de produto e pesquisa em inteligência artificial</title>
+    <title>Gaia Works — technology that makes everyday work simpler</title>
     <meta
       name="description"
-      content="Gaia Works é um estúdio de produto e pesquisa em inteligência artificial. Construímos software para problemas concretos: Negócio de Bolso, Mali Thai e pesquisa aplicada."
+      content="Product and research studio working with artificial intelligence. We build Negócio de Bolso (management software for micro-entrepreneurs), Mali Thai (Thai for Portuguese speakers) and research in assisted automation. Founded in 2023 in Brazil."
     />
     <link rel="canonical" href="https://gaiaworks.com.br/" />
-    <link rel="alternate" hreflang="pt-BR" href="https://gaiaworks.com.br/" />
-    <link rel="alternate" hreflang="en" href="https://gaiaworks.com.br/en/" />
-    <link rel="alternate" hreflang="x-default" href="https://gaiaworks.com.br/en/" />
+    <link rel="alternate" hreflang="en" href="https://gaiaworks.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://gaiaworks.com.br/pt/" />
+    <link rel="alternate" hreflang="x-default" href="https://gaiaworks.com.br/" />
     <script>
       (function () {
         try {
           var path = window.location.pathname;
-          var isEn = path === '/en' || path.indexOf('/en/') === 0;
+          var isPt = path === '/pt' || path.indexOf('/pt/') === 0;
           var m = document.cookie.match(/(?:^|;\s*)gaia_locale=(pt|en)/);
           var stored = m ? m[1] : null;
           var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-          var prefersEn = stored ? stored === 'en' : !/^pt/i.test(nav);
+          var prefersPt = stored ? stored === 'pt' : /^pt/i.test(nav);
           if (!stored) {
             document.cookie =
-              'gaia_locale=' + (prefersEn ? 'en' : 'pt') + ';path=/;max-age=31536000;samesite=lax';
+              'gaia_locale=' + (prefersPt ? 'pt' : 'en') + ';path=/;max-age=31536000;samesite=lax';
           }
-          if (!isEn && prefersEn && path === '/') {
-            window.location.replace('/en/');
+          if (!isPt && prefersPt && path === '/') {
+            window.location.replace('/pt/');
           }
         } catch (e) {}
       })();

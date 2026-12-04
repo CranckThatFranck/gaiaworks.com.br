@@ -1,25 +1,22 @@
 export type Locale = 'pt' | 'en';
 
 export const LOCALE_COOKIE = 'gaia_locale';
-export const EN_PREFIX = '/en';
+export const PT_PREFIX = '/pt';
 export const LOCALE_MAX_AGE = 60 * 60 * 24 * 365;
 
-/** `/en` e `/en/...` são inglês; todo o resto é PT-BR. */
+/** A raiz é EN; `/pt` e `/pt/...` são PT-BR. */
 export function localeFromPath(pathname: string): Locale {
-  if (pathname === EN_PREFIX || pathname.startsWith(EN_PREFIX + '/')) return 'en';
-  return 'pt';
+  if (pathname === PT_PREFIX || pathname.startsWith(PT_PREFIX + '/')) return 'pt';
+  return 'en';
 }
 
 export function htmlLang(locale: Locale): string {
-  return locale === 'en' ? 'en' : 'pt-BR';
+  return locale === 'pt' ? 'pt-BR' : 'en';
 }
 
-/** Caminho equivalente no outro idioma (usado pelo seletor). */
-export function pathForLocale(locale: Locale, pathname: string): string {
-  const current = localeFromPath(pathname);
-  if (current === locale) return pathname;
-  if (locale === 'en') return EN_PREFIX + (pathname === '/' ? '/' : pathname);
-  return pathname.replace(new RegExp('^' + EN_PREFIX), '') || '/';
+/** Destino do seletor: alterna entre a home EN e a home PT. */
+export function pathForLocale(locale: Locale): string {
+  return locale === 'pt' ? '/pt/' : '/';
 }
 
 export function readLocaleCookie(cookieHeader?: string): Locale | null {
@@ -29,11 +26,11 @@ export function readLocaleCookie(cookieHeader?: string): Locale | null {
 }
 
 /**
- * Prioridade: caminho explícito (/en) > cookie > idioma do navegador.
- * Sem preferência conhecida, quem não fala português recebe EN.
+ * Prioridade: caminho explícito (/pt) > cookie > idioma do navegador.
+ * Sem preferência conhecida, o padrão é EN (crawlers e fora do Brasil).
  */
 export function detectLocale(pathname: string): Locale {
-  if (pathname === EN_PREFIX || pathname.startsWith(EN_PREFIX + '/')) return 'en';
+  if (pathname === PT_PREFIX || pathname.startsWith(PT_PREFIX + '/')) return 'pt';
   const cookie = readLocaleCookie();
   if (cookie) return cookie;
   const nav =

@@ -6,12 +6,13 @@ import { MasterpieceSection } from './components/sections/MasterpieceSection';
 import { MaliThaiSection } from './components/sections/MaliThaiSection';
 import { CompanySection } from './components/sections/CompanySection';
 import { CTASection } from './components/sections/CTASection';
-import { ContentProvider } from './i18n/ContentProvider';
 import { useContent } from './i18n/useContent';
+import { LocaleProvider } from './i18n/LocaleProvider';
 import { LanguageSwitcher } from './i18n/LanguageSwitcher';
+import { HomeEn } from './en/HomeEn';
 import type { Locale } from './i18n/locale';
 
-function Footer() {
+function FooterPt() {
   const { GAIA, LEGAL, FOOTER_LINE, UI } = useContent();
   return (
     <footer className="relative z-10 py-10 border-t border-white/5 bg-[#0a0f1a]/80 backdrop-blur-md">
@@ -39,14 +40,14 @@ function Footer() {
               {UI.termsLabel}
             </a>
           </nav>
-          <LanguageSwitcher />
+          <LanguageSwitcher ariaLabel={UI.languageAria} />
         </div>
       </div>
     </footer>
   );
 }
 
-function AppShell() {
+function HomePt() {
   return (
     <div className="min-h-screen bg-void text-platinum font-sans bg-[#05050A] selection:bg-blue-500/30 selection:text-blue-200">
       <ParticlesBackground />
@@ -61,16 +62,16 @@ function AppShell() {
         <CTASection />
       </main>
 
-      <Footer />
+      <FooterPt />
     </div>
   );
 }
 
-function App({ locale = 'pt' }: { locale?: Locale }) {
+function App({ locale = 'en' }: { locale?: Locale }) {
   return (
-    <ContentProvider locale={locale}>
-      <AppShell />
-    </ContentProvider>
+    <LocaleProvider locale={locale}>
+      {locale === 'pt' ? <HomePt /> : <HomeEn />}
+    </LocaleProvider>
   );
 }
 

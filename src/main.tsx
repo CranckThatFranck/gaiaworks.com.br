@@ -2,15 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { detectLocale, htmlLang, localeFromPath } from './i18n/locale'
+import { detectLocale, htmlLang } from './i18n/locale'
 
 const locale = detectLocale(window.location.pathname)
 document.documentElement.lang = htmlLang(locale)
 
-// Quem chega na raiz sem preferência salva e não fala português vai para /en.
-const onRoot = window.location.pathname === '/'
-if (onRoot && locale === 'en' && localeFromPath(window.location.pathname) === 'pt') {
-  window.location.replace('/en/')
+// A raiz é EN: quem prefere português e cai na raiz vai para /pt/.
+if (locale === 'pt' && window.location.pathname === '/') {
+  window.location.replace('/pt/')
 }
 
 createRoot(document.getElementById('root')!).render(
