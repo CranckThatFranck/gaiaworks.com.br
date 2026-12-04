@@ -16,10 +16,23 @@ export const FoundingTeamSection: React.FC = () => {
         <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-10">{FOUNDER.title}</h2>
 
         <GlassCard className="p-6 md:p-10">
-          <h3 className="text-2xl md:text-3xl font-bold text-white">{FOUNDER.name}</h3>
-          <p className="text-blue-300 text-sm md:text-base mt-1 mb-6">{FOUNDER.role}</p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 md:gap-8">
+            <img
+              src="/equipe/francisco-oliveira.jpg"
+              alt="Francisco Oliveira, fundador da Gaia Works"
+              width={96}
+              height={96}
+              loading="lazy"
+              decoding="async"
+              className="h-24 w-24 shrink-0 rounded-2xl object-cover ring-1 ring-white/10"
+            />
+            <div>
+              <h3 className="text-2xl md:text-3xl font-bold text-white">{FOUNDER.name}</h3>
+              <p className="text-blue-300 text-sm md:text-base mt-1">{FOUNDER.role}</p>
+            </div>
+          </div>
 
-          <div className="space-y-4 text-gray-300 leading-relaxed font-light">
+          <div className="mt-6 space-y-4 text-gray-300 leading-relaxed font-light">
             {FOUNDER.paragraphs.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
