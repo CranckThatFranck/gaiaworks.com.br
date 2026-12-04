@@ -29,5 +29,8 @@ for (const [route, component] of pages) {
   }
   const out = html.replace(needle, () => `<div id="root">${markup}</div>`);
   fs.writeFileSync(file, out);
-  console.log(`prerender: ${file} -> ${out.length} bytes`);
+  // Cópia em arquivo plano: faz /privacidade (sem barra) responder 200 em vez de 301.
+  const flat = path.join('dist', `${route}.html`);
+  fs.writeFileSync(flat, out);
+  console.log(`prerender: ${file} + ${flat} -> ${out.length} bytes`);
 }
