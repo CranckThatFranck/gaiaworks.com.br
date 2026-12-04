@@ -48,8 +48,10 @@ export const HomeEn: React.FC = () => {
               <div className="w-40 h-40 md:w-52 md:h-52 mb-6 relative">
                 <div className="absolute inset-0 bg-blue-600 rounded-full blur-[100px] opacity-20" />
                 <img
-                  src="/brand/ic_wallet_metal_mark.svg"
+                  src="/brand/gaiaworks-cat.webp"
                   alt={t.hero.brandAlt}
+                  width={224}
+                  height={224}
                   className="w-full h-full object-contain drop-shadow-2xl relative z-10"
                 />
               </div>

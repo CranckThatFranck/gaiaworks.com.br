@@ -21,10 +21,12 @@ export const HeroSection: React.FC = () => {
         >
           <div className="w-56 h-56 md:w-72 md:h-72 mb-8 relative group">
             <div className="absolute inset-0 bg-blue-600 rounded-full blur-[100px] opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
-            <img 
-              src="/brand/ic_wallet_metal_mark.svg" 
-              alt="Gaia Works Logo" 
-              className="w-full h-full object-contain drop-shadow-2xl relative z-10 animate-[pulse_4s_ease-in-out_infinite]"
+            <img
+              src="/brand/gaiaworks-cat.webp"
+              alt="Gaia Works"
+              width={224}
+              height={224}
+              className="w-full h-full object-contain drop-shadow-2xl relative z-10"
             />
           </div>
 
