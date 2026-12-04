@@ -33,7 +33,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
           
       - name: Instalar dependências
@@ -43,14 +43,14 @@ jobs:
         run: npm run build
         
       - name: Configurar uso do Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
         
       - name: Upload dos artefatos (dist)
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           # Pasta onde o Vite e o Build final salvaram os arquivos estáticos:
           path: './dist'
           
       - name: Deploy final no GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
