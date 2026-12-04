@@ -82,7 +82,7 @@ const page = (opts) => `<!doctype html>
     <title>${opts.title} — Gaia Works</title>
     <meta name="description" content="${opts.title} da Gaia Works para a integração com Serviços Google (OpenClaw)." />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <style>
       :root { color-scheme: dark; }
       * { box-sizing: border-box; }

@@ -17,20 +17,23 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 50, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="flex flex-col items-center"
+          className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8"
         >
-          <div className="w-56 h-56 md:w-72 md:h-72 mb-8 relative group">
+          <div className="w-40 h-40 md:w-36 md:h-36 relative group shrink-0">
             <div className="absolute inset-0 bg-blue-600 rounded-full blur-[100px] opacity-20 group-hover:opacity-40 transition-opacity duration-700" />
-            <img
-              src="/brand/gaiaworks-cat.webp"
-              alt="Gaia Works"
-              width={224}
-              height={224}
-              className="w-full h-full object-contain drop-shadow-2xl relative z-10"
-            />
+            <picture>
+              <source srcSet="/gaia-icon.webp" type="image/webp" />
+              <img
+                src="/gaia-icon.png"
+                alt="Gaia Works"
+                width={224}
+                height={224}
+                className="w-full h-full object-contain drop-shadow-2xl relative z-10"
+              />
+            </picture>
           </div>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6 md:mb-0">
             <span className="text-gradient">Gaia Works</span>
           </h1>
         </motion.div>

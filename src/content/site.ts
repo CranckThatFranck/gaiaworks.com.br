@@ -32,7 +32,6 @@ export const NDB = {
   microcopy: 'Android e Web · Funciona offline · Feito por Gaia Works',
   logoDark: '/brand/logo_horizontal_dark.svg',
   logoLight: '/brand/logo_horizontal_light.svg',
-  mark: '/brand/ic_wallet_metal_mark.svg',
   icon: '/brand/ic_wallet_icon_dark_512.svg',
   differentials: [
     {
