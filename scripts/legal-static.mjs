@@ -110,5 +110,9 @@ for (const [route, title, body] of pages) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   fs.writeFileSync(path.join('dist', `${route}.html`), html);
+  // Mantém também os arquivos-fonte (entradas MPA do Vite) sem stub,
+  // para o repositório refletir exatamente o que é publicado.
+  fs.mkdirSync(route, { recursive: true });
+  fs.writeFileSync(path.join(route, 'index.html'), html);
   console.log(`legal-html: /${route} -> ${html.length} bytes`);
 }

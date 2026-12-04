@@ -8,11 +8,9 @@ import path from 'node:path';
  * tenham conteúdo no servidor (exigência do Google OAuth consent screen).
  * O bundle do cliente continua carregando e assume a página depois.
  */
-const pages = [
-  ['index', 'Home', true],
-  ['privacidade', 'PrivacidadePage'],
-  ['termos', 'TermosPage'],
-];
+// As rotas legais são HTML estático puro (scripts/legal-static.mjs);
+// aqui só a home precisa de pré-render, pois é a SPA React.
+const pages = [['index', 'Home', true]];
 
 const entries = ['.ssr/legal/ssr-entry.js', '.ssr/home/ssr-home.js'];
 for (const e of entries) {
