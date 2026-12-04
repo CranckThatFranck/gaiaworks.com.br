@@ -43,7 +43,6 @@ export const FOUNDER = {
     'Desenvolvimento Android (Kotlin/Jetpack Compose), back-end Java/Spring, front-end React e infraestrutura em nuvem',
   ],
   contacts: [
-    { label: 'francisco@negociodebolso.com', href: 'mailto:francisco@negociodebolso.com' },
     { label: 'contato@gaiaworks.com.br', href: 'mailto:contato@gaiaworks.com.br' },
   ],
 } as const;
