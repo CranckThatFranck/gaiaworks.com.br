@@ -60,12 +60,13 @@ fs.mkdirSync(path.join('dist', 'pt'), { recursive: true });
 fs.writeFileSync(path.join('dist', 'pt', 'index.html'), ptHtml);
 console.log('prerender: dist/pt/index.html (PT) -> ' + ptHtml.length + ' bytes');
 
-// /en antigo -> raiz
-const redirect = '<!doctype html><html lang="en"><head><meta charset="utf-8" />' +
-  '<title>Gaia Works</title><link rel="canonical" href="https://gaiaworks.com.br/" />' +
-  '<meta name="robots" content="noindex" />' +
-  '<meta http-equiv="refresh" content="0; url=/" /></head>' +
-  '<body><p><a href="/">Gaia Works</a></p></body></html>';
+// /en (URL antiga): mesma home EN pré-renderizada, canonical para a raiz e noindex.
+// Assim nem crawler nem revisor recebem página vazia; o conteúdo canônico continua em /.
+let enAlias = enHtml
+  .replace(
+    '<link rel="canonical" href="https://gaiaworks.com.br/" />',
+    '<link rel="canonical" href="https://gaiaworks.com.br/" /><meta name="robots" content="noindex, follow" />',
+  );
 fs.mkdirSync(path.join('dist', 'en'), { recursive: true });
-fs.writeFileSync(path.join('dist', 'en', 'index.html'), redirect);
-console.log('prerender: dist/en/index.html (redirect)');
+fs.writeFileSync(path.join('dist', 'en', 'index.html'), enAlias);
+console.log('prerender: dist/en/index.html (alias EN, noindex) -> ' + enAlias.length + ' bytes');
