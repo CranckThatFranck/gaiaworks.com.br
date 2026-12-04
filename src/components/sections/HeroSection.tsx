@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="pointer-events-none absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-20"
+        className="pointer-events-none absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden flex-col items-center z-20 [@media(min-height:1000px)]:flex"
       >
         <span className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-2">{UI.scrollHint}</span>
         <div className="w-px h-16 bg-gradient-to-b from-blue-500/50 to-transparent" />
