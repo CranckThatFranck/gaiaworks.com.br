@@ -9,18 +9,25 @@ import path from 'node:path';
  * O bundle do cliente continua carregando e assume a página depois.
  */
 const pages = [
+  ['index', 'Home', true],
   ['privacidade', 'PrivacidadePage'],
   ['termos', 'TermosPage'],
 ];
 
-const entry = path.resolve('.ssr/ssr-entry.js');
-if (!fs.existsSync(entry)) {
-  throw new Error('SSR entry não encontrado — rode o build de SSR antes.');
+const entries = ['.ssr/legal/ssr-entry.js', '.ssr/home/ssr-home.js'];
+for (const e of entries) {
+  if (!fs.existsSync(path.resolve(e))) {
+    throw new Error(`SSR entry não encontrado: ${e} — rode o build de SSR antes.`);
+  }
 }
-const mod = await import(entry);
+const mod = Object.assign(
+  {},
+  await import(path.resolve(entries[0])),
+  await import(path.resolve(entries[1])),
+);
 
-for (const [route, component] of pages) {
-  const file = path.join('dist', route, 'index.html');
+for (const [route, component, isIndex] of pages) {
+  const file = isIndex ? path.join('dist', 'index.html') : path.join('dist', route, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
   const markup = renderToStaticMarkup(createElement(mod[component]));
   const needle = '<div id="root"></div>';
@@ -30,6 +37,10 @@ for (const [route, component] of pages) {
   const out = html.replace(needle, () => `<div id="root">${markup}</div>`);
   fs.writeFileSync(file, out);
   // Cópia em arquivo plano: faz /privacidade (sem barra) responder 200 em vez de 301.
+  if (isIndex) {
+    console.log(`prerender: ${file} -> ${out.length} bytes`);
+    continue;
+  }
   const flat = path.join('dist', `${route}.html`);
   fs.writeFileSync(flat, out);
   console.log(`prerender: ${file} + ${flat} -> ${out.length} bytes`);
