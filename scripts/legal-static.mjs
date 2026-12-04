@@ -145,17 +145,17 @@ const EN = {
   lang: 'en',
   homeHref: '/',
   navAria: 'Legal links',
-  navLinks: '<a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a>',
+  navLinks: '<a href="/en/privacidade">Privacy Policy</a><a href="/en/termos">Terms of Service</a>',
   eyebrow: 'Legal document',
   footerLine: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brazil · Since 2023',
-  footerLinks: '<a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · contato@gaiaworks.com.br',
+  footerLinks: '<a href="/en/privacidade">Privacy Policy</a> · <a href="/en/termos">Terms of Service</a> · contato@gaiaworks.com.br',
 };
 
 const pages = [
   { route: 'privacidade', title: 'Política de Privacidade', body: ptSections('# /privacidade — Política de Privacidade'), doc: PT },
   { route: 'termos', title: 'Termos de Uso', body: ptSections('# /termos — Termos de Uso'), doc: PT },
-  { route: 'privacy', title: 'Privacy Policy', body: enSections('# Privacy Policy'), doc: EN },
-  { route: 'terms', title: 'Terms of Service', body: enSections('# Terms of Service'), doc: EN },
+  { route: 'en/privacidade', title: 'Privacy Policy', body: enSections('# Privacy Policy'), doc: EN },
+  { route: 'en/termos', title: 'Terms of Service', body: enSections('# Terms of Service'), doc: EN },
 ];
 
 for (const { route, title, body, doc } of pages) {
