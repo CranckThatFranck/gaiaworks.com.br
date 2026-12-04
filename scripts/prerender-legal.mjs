@@ -4,8 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * Pré-render da home em PT-BR (dist/index.html) e EN (dist/en/index.html).
- * As páginas legais continuam em HTML estático puro (scripts/legal-static.mjs).
+ * Pré-render das duas homes, sem depender de JS no cliente:
+ *   dist/index.html     -> EN (idioma padrão, raiz)
+ *   dist/pt/index.html  -> PT-BR
+ *   dist/en/index.html  -> redirect para a raiz (URL antiga)
+ * Legais: HTML estático puro em scripts/legal-static.mjs.
  */
 const entries = ['.ssr/legal/ssr-entry.js', '.ssr/home/ssr-home.js'];
 for (const e of entries) {
@@ -31,34 +34,38 @@ if (!baseHtml.includes(NEEDLE)) {
 }
 
 const render = (locale) => renderToStaticMarkup(createElement(Home, { locale }));
+const inject = (html, locale) =>
+  html.replace(NEEDLE, () => '<div id="root">' + render(locale) + '</div>');
 
-const inject = (html, locale) => {
-  const markup = render(locale);
-  return html.replace(NEEDLE, () => '<div id="root">' + markup + '</div>');
-};
+// EN na raiz
+const enHtml = inject(baseHtml, 'en');
+fs.writeFileSync(path.join('dist', 'index.html'), enHtml);
+console.log('prerender: dist/index.html (EN) -> ' + enHtml.length + ' bytes');
 
-// PT-BR — raiz
-const ptHtml = inject(baseHtml, 'pt');
-fs.writeFileSync(path.join('dist', 'index.html'), ptHtml);
-console.log('prerender: dist/index.html -> ' + ptHtml.length + ' bytes');
+// PT em /pt/
+const TITLE_PT = 'Gaia Works — tecnologia que simplifica o dia a dia';
+const DESC_PT =
+  'Estúdio de produto e pesquisa em inteligência artificial. Criamos o Negócio de Bolso (gestão para microempreendedores), o Mali Thai (tailandês para lusófonos) e pesquisa em automação assistida. Fundada em 2023, no Brasil.';
 
-// EN — /en/
-const TITLE_EN = 'Gaia Works — product studio and research in artificial intelligence';
-const DESC_EN =
-  'Gaia Works is a product studio and research lab in artificial intelligence. We build software for concrete problems: Negócio de Bolso, Mali Thai and applied research.';
-
-let enHtml = baseHtml
-  .replace('<html lang="pt-BR">', '<html lang="en">')
-  .replace(/<title>[\s\S]*?<\/title>/, '<title>' + TITLE_EN + '</title>')
-  .replace(
-    /<meta\s+name="description"[\s\S]*?\/>/,
-    '<meta name="description" content="' + DESC_EN + '" />',
-  )
+let ptHtml = baseHtml
+  .replace('<html lang="en">', '<html lang="pt-BR">')
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>' + TITLE_PT + '</title>')
+  .replace(/<meta\s+name="description"[\s\S]*?\/>/, '<meta name="description" content="' + DESC_PT + '" />')
   .replace(
     '<link rel="canonical" href="https://gaiaworks.com.br/" />',
-    '<link rel="canonical" href="https://gaiaworks.com.br/en/" />',
+    '<link rel="canonical" href="https://gaiaworks.com.br/pt/" />',
   );
-enHtml = inject(enHtml, 'en');
+ptHtml = inject(ptHtml, 'pt');
+fs.mkdirSync(path.join('dist', 'pt'), { recursive: true });
+fs.writeFileSync(path.join('dist', 'pt', 'index.html'), ptHtml);
+console.log('prerender: dist/pt/index.html (PT) -> ' + ptHtml.length + ' bytes');
+
+// /en antigo -> raiz
+const redirect = '<!doctype html><html lang="en"><head><meta charset="utf-8" />' +
+  '<title>Gaia Works</title><link rel="canonical" href="https://gaiaworks.com.br/" />' +
+  '<meta name="robots" content="noindex" />' +
+  '<meta http-equiv="refresh" content="0; url=/" /></head>' +
+  '<body><p><a href="/">Gaia Works</a></p></body></html>';
 fs.mkdirSync(path.join('dist', 'en'), { recursive: true });
-fs.writeFileSync(path.join('dist', 'en', 'index.html'), enHtml);
-console.log('prerender: dist/en/index.html -> ' + enHtml.length + ' bytes');
+fs.writeFileSync(path.join('dist', 'en', 'index.html'), redirect);
+console.log('prerender: dist/en/index.html (redirect)');
