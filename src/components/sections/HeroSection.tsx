@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { HOME } from '../../content/institucional';
+import { GlowingButton } from '../ui/GlowingButton';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -48,11 +49,21 @@ export const HeroSection: React.FC = () => {
             ))}
           </div>
           <nav aria-label="Navegação da página" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {HOME.links.map((link) => (
-              <a key={link.href} href={link.href} className="text-blue-300 hover:text-blue-200 text-sm underline transition-colors">
-                {link.label}
-              </a>
-            ))}
+            {HOME.links.map((link, index) =>
+              index === 0 ? (
+                <GlowingButton key={link.href} href={link.href} className="text-sm px-6 py-3">
+                  {link.label}
+                </GlowingButton>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex items-center justify-center rounded-full border border-blue-500/40 bg-blue-500/10 px-6 py-3 text-sm font-semibold text-blue-200 transition-colors hover:border-blue-400/60 hover:bg-blue-500/20 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
           </nav>
         </motion.div>
       </div>

@@ -14,7 +14,7 @@
 
 **Contato:** contato@gaiaworks.com.br
 
-**Ponto de contato para dados pessoais:** Francisco Oliveira — francisco@negociodebolso.com
+**Ponto de contato para dados pessoais:** Francisco Oliveira — contato@gaiaworks.com.br
 
 ## 1. O que é este serviço
 
@@ -104,7 +104,7 @@ Rua Arcanjo Cândido da Silva, 702 — Praia de Fora, Palhoça/SC, CEP 88138-300
 
 Telefone: +55 48 93618-5461 · E-mail: contato@gaiaworks.com.br
 
-Ponto de contato para dados pessoais: Francisco Oliveira — francisco@negociodebolso.com
+Ponto de contato para dados pessoais: Francisco Oliveira — contato@gaiaworks.com.br
 
 ---
 

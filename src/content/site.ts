@@ -16,7 +16,7 @@ export const GAIA = {
   phoneHref: '+5548936185461',
   founded: '2023',
   /** Ponto de contato para dados pessoais — MEI sem nomeação formal de DPO. */
-  dataContact: 'Francisco Oliveira — francisco@negociodebolso.com',
+  dataContact: 'Francisco Oliveira — contato@gaiaworks.com.br',
 } as const;
 
 /** Negócio de Bolso — produto principal. */
