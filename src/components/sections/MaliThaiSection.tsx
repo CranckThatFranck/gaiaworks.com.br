@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 import { GlassCard } from '../ui/GlassCard';
 import { GlowingButton } from '../ui/GlowingButton';
 import { Sparkles, Mic, Languages, Clock } from 'lucide-react';
-import { MALI_THAI } from '../../content/site';
-import { MALI_STATUS } from '../../content/institucional';
+import { useContent } from '../../i18n/useContent';
 
 const pillIcons = [
   <Languages key="lang" className="w-4 h-4" />,
@@ -13,6 +12,7 @@ const pillIcons = [
 ];
 
 export const MaliThaiSection: React.FC = () => {
+  const { MALI_THAI, MALI_STATUS, UI } = useContent();
   return (
     <section className="relative py-28 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Glow roxo/rosa: identidade separada da do Negócio de Bolso */}
@@ -32,11 +32,11 @@ export const MaliThaiSection: React.FC = () => {
           </div>
 
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-balance">
-            <span className="text-white">Mali</span>{' '}
+            <span className="text-white">{UI.maliHeadline[0]}</span>{' '}
             <span className="bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent">
-              Thai
+              {UI.maliHeadline[1]}
             </span>{' '}
-            <span className="text-white">— aprender tailandês, do zero, em português.</span>
+            <span className="text-white">{UI.maliHeadline[2]}</span>
           </h2>
 
           <p className="text-gray-400 leading-relaxed mb-8 max-w-xl">{MALI_THAI.description}</p>
@@ -79,16 +79,11 @@ export const MaliThaiSection: React.FC = () => {
               <Languages className="h-8 w-8 text-purple-300" />
             </div>
             <p className="text-2xl font-semibold text-white mb-3">
-              สวัสดี
+              {UI.maliCardTitle}
             </p>
-            <p className="text-sm text-gray-400 leading-relaxed mb-6">
-              “Sawasdee” — o primeiro dos 60 módulos. Fonética escrita para quem fala português,
-              sem depender de transliteração confusa.
-            </p>
+            <p className="text-sm text-gray-400 leading-relaxed mb-6">{UI.maliCardBody}</p>
             <div className="h-px w-16 mx-auto bg-gradient-to-r from-transparent via-purple-400/40 to-transparent mb-6" />
-            <p className="text-xs text-gray-500 tracking-wider">
-              Lições curtas, lousa caligráfica e conversa por voz com a Mali.
-            </p>
+            <p className="text-xs text-gray-500 tracking-wider">{UI.maliCardFooter}</p>
           </GlassCard>
         </motion.div>
       </div>

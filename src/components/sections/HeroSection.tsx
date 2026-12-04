@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HOME } from '../../content/institucional';
+import { useContent } from '../../i18n/useContent';
 import { GlowingButton } from '../ui/GlowingButton';
 
 export const HeroSection: React.FC = () => {
+  const { HOME, UI } = useContent();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 md:px-8">
       {/* Subtle overlay gradient to ensure text contrast over particles */}
@@ -48,7 +49,7 @@ export const HeroSection: React.FC = () => {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
-          <nav aria-label="Navegação da página" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <nav aria-label={UI.navAria} className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {HOME.links.map((link, index) =>
               index === 0 ? (
                 <GlowingButton key={link.href} href={link.href} className="text-sm px-6 py-3">
@@ -75,7 +76,7 @@ export const HeroSection: React.FC = () => {
         transition={{ delay: 1.5, duration: 1 }}
         className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center z-20"
       >
-        <span className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-2">Desça para explorar</span>
+        <span className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-2">{UI.scrollHint}</span>
         <div className="w-px h-16 bg-gradient-to-b from-blue-500/50 to-transparent" />
       </motion.div>
     </section>

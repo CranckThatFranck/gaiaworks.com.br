@@ -1,11 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/ic_wallet_icon_dark_512.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gaia Works</title>
+    <title>Gaia Works — estúdio de produto e pesquisa em inteligência artificial</title>
+    <meta
+      name="description"
+      content="Gaia Works é um estúdio de produto e pesquisa em inteligência artificial. Construímos software para problemas concretos: Negócio de Bolso, Mali Thai e pesquisa aplicada."
+    />
+    <link rel="canonical" href="https://gaiaworks.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://gaiaworks.com.br/" />
+    <link rel="alternate" hreflang="en" href="https://gaiaworks.com.br/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://gaiaworks.com.br/en/" />
+    <script>
+      (function () {
+        try {
+          var path = window.location.pathname;
+          var isEn = path === '/en' || path.indexOf('/en/') === 0;
+          var m = document.cookie.match(/(?:^|;\s*)gaia_locale=(pt|en)/);
+          var stored = m ? m[1] : null;
+          var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          var prefersEn = stored ? stored === 'en' : !/^pt/i.test(nav);
+          if (!stored) {
+            document.cookie =
+              'gaia_locale=' + (prefersEn ? 'en' : 'pt') + ';path=/;max-age=31536000;samesite=lax';
+          }
+          if (!isEn && prefersEn && path === '/') {
+            window.location.replace('/en/');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

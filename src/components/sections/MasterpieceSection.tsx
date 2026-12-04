@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { GlassCard } from '../ui/GlassCard';
 import { GlowingButton } from '../ui/GlowingButton';
 import { Smartphone, CheckCircle2 } from 'lucide-react';
-import { NDB } from '../../content/site';
+import { useContent } from '../../i18n/useContent';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -12,6 +12,7 @@ const fadeUp = {
 };
 
 export const MasterpieceSection: React.FC = () => {
+  const { NDB, UI } = useContent();
   return (
     <section id="produtos" className="relative py-28 md:py-32 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden scroll-mt-24">
       {/* Glow da seção — azul Gaia sobre Obsidiana */}
@@ -40,7 +41,7 @@ export const MasterpieceSection: React.FC = () => {
       >
         <img
           src={NDB.logoDark}
-          alt="Logotipo horizontal do Negócio de Bolso"
+          alt={UI.ndbLogoAlt}
           className="h-10 md:h-12 w-auto"
           loading="eager"
         />
@@ -103,7 +104,7 @@ export const MasterpieceSection: React.FC = () => {
       <div className="grid lg:grid-cols-12 gap-8 relative z-10">
         <motion.div {...fadeUp} transition={{ duration: 0.8 }} className="lg:col-span-7">
           <GlassCard className="h-full border border-blue-500/20 bg-gradient-to-br from-blue-900/10 to-transparent p-8">
-            <h3 className="text-2xl font-bold text-white mb-6">Planos, sem letra miúda</h3>
+            <h3 className="text-2xl font-bold text-white mb-6">{UI.plansTitle}</h3>
             <div className="space-y-4">
               {NDB.plans.map((plan) => (
                 <div

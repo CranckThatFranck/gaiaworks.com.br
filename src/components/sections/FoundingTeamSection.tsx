@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GlassCard } from '../ui/GlassCard';
-import { FOUNDER } from '../../content/institucional';
+import { useContent } from '../../i18n/useContent';
 
 export const FoundingTeamSection: React.FC = () => {
+  const { FOUNDER, UI } = useContent();
   return (
     <section id="equipe-fundadora" className="relative py-24 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
       <motion.div
@@ -19,7 +20,7 @@ export const FoundingTeamSection: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 md:gap-8">
             <img
               src="/equipe/francisco-oliveira.jpg"
-              alt="Francisco Oliveira, fundador da Gaia Works"
+              alt={UI.founderPhotoAlt}
               width={96}
               height={96}
               loading="lazy"

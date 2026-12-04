@@ -15,7 +15,7 @@ export const HOME = {
     { label: 'Equipe fundadora', href: '#equipe-fundadora' },
     { label: 'Falar com a gente', href: '#empresa' },
   ],
-} as const;
+};
 
 export const ABOUT = {
   eyebrow: 'O que fazemos',
@@ -24,7 +24,7 @@ export const ABOUT = {
     'A Gaia Works desenvolve e opera produtos de software próprios, com pesquisa aplicada em inteligência artificial como base técnica. Trabalhamos em ciclos curtos, com atenção a três coisas que consideramos inegociáveis: o produto funcionar sem depender de conexão estável, o dado do usuário pertencer ao usuário, e a interface ser compreensível sem manual.',
     'Parte do nosso tempo é dedicada a pesquisa que ainda não virou produto — investigação de automação assistida por IA, modelos que rodam no próprio aparelho e formas de reduzir o atrito entre software e tarefas cotidianas. É desse trabalho que saem as decisões técnicas dos produtos comerciais.',
   ],
-} as const;
+};
 
 export const FOUNDER = {
   eyebrow: 'Equipe fundadora',
@@ -45,7 +45,7 @@ export const FOUNDER = {
   contacts: [
     { label: 'contato@gaiaworks.com.br', href: 'mailto:contato@gaiaworks.com.br' },
   ],
-} as const;
+};
 
 export const FUNDING = {
   eyebrow: 'Como a empresa se sustenta',
@@ -54,16 +54,16 @@ export const FUNDING = {
     'A Gaia Works é uma empresa individual, sustentada pelo próprio fundador, com a receita dos produtos integralmente reinvestida no desenvolvimento, na infraestrutura e na manutenção do que já está no ar.',
     'Esse arranjo define nosso ritmo: poucas frentes, feitas com profundidade, sem pressa de escalar.',
   ],
-} as const;
+};
 
 export const GAIA_VISION = {
   name: 'Gaia Vision AI',
   tagline: 'Pesquisa em automação assistida',
   description:
     'Frente de pesquisa e desenvolvimento em automação cognitiva: agentes capazes de operar interfaces gráficas e executar tarefas repetitivas em Android e Linux, com supervisão humana. É pesquisa aplicada, sem produto comercial lançado.',
-} as const;
+};
 
-export const FOOTER_LINE = 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brasil · Desde 2023' as const;
+export const FOOTER_LINE = 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brasil · Desde 2023';
 
 export const MALI_STATUS =
-  'Em desenvolvimento e testes. Ainda não publicado na Google Play.' as const;
+  'Em desenvolvimento e testes. Ainda não publicado na Google Play.';
