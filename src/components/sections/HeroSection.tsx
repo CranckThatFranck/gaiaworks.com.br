@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { HOME } from '../../content/institucional';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -37,12 +38,22 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
           className="max-w-3xl"
         >
-          <p className="text-lg md:text-2xl text-gray-300 leading-relaxed font-light">
-            A intersecção majestosa entre <span className="font-medium text-white">código</span>, <span className="font-medium text-white">propósito</span> e <span className="text-blue-400 font-medium">inteligência artificial</span>.
-          </p>
-          <p className="mt-4 text-gray-400">
-            Forjando o futuro digital com elegância, precisão e uma pitada de poeira estelar.
-          </p>
+          <p className="text-xs uppercase tracking-[0.3em] text-blue-400 font-semibold mb-4">{HOME.eyebrow}</p>
+          <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight leading-tight mb-6 text-balance">
+            {HOME.headline}
+          </h2>
+          <div className="space-y-4 text-gray-300 leading-relaxed font-light text-left md:text-center">
+            {HOME.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
+          <nav aria-label="Navegação da página" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {HOME.links.map((link) => (
+              <a key={link.href} href={link.href} className="text-blue-300 hover:text-blue-200 text-sm underline transition-colors">
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </motion.div>
       </div>
 

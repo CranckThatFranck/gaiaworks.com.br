@@ -12,7 +12,7 @@ export const PrivacidadePage = () => (
     </p>
     <p className="text-sm text-gray-400">
       <strong>Controlador:</strong> {GAIA.legalName} — CNPJ {GAIA.cnpj} · <strong>Endereço:</strong> {GAIA.address} ·{' '}
-      <strong>Contato:</strong> {LEGAL.oauthContactEmail} · <strong>Encarregado (DPO):</strong> {GAIA.dpo}
+      <strong>Contato:</strong> {LEGAL.oauthContactEmail} · <strong>Ponto de contato para dados pessoais:</strong> {GAIA.dataContact}
     </p>
 
     <h2>1. O que é este serviço</h2>
@@ -185,8 +185,8 @@ export const PrivacidadePage = () => (
 
     <h2>10. Contato</h2>
     <p>
-      Gaia Works — {GAIA.legalName} — CNPJ {GAIA.cnpj} · {GAIA.address} · E-mail: {LEGAL.oauthContactEmail} · DPO:{' '}
-      francisco@negociodebolso.com
+      Gaia Works — {GAIA.legalName} — CNPJ {GAIA.cnpj} · {GAIA.address} · E-mail: {LEGAL.oauthContactEmail} · Ponto de contato para dados pessoais:{' '}
+      {GAIA.dataContact}
     </p>
   </LegalLayout>
 );
