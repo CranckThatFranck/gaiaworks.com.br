@@ -51,6 +51,16 @@ jobs:
           # Pasta onde o Vite e o Build final salvaram os arquivos estáticos:
           path: './dist'
           
+      - name: Aguardar consistência do artefato
+        run: sleep 20
+
+      # O listing de artifacts do Pages falha de forma intermitente ("Found 0 artifact(s)").
+      # Uma segunda tentativa no mesmo run resolve sem precisar de re-run manual.
       - name: Deploy final no GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Deploy (retry)
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
