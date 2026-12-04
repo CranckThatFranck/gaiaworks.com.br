@@ -81,7 +81,8 @@ const page = (opts) => `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${opts.title} — Gaia Works</title>
     <meta name="description" content="${opts.title} da Gaia Works para a integração com Serviços Google (OpenClaw)." />
-    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <style>
       :root { color-scheme: dark; }
       * { box-sizing: border-box; }
