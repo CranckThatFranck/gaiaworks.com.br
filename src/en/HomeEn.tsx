@@ -43,19 +43,22 @@ export const HomeEn: React.FC = () => {
               initial={{ opacity: 0, y: 40, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.1, ease: 'easeOut' }}
-              className="flex flex-col items-center"
+              className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8"
             >
-              <div className="w-40 h-40 md:w-52 md:h-52 mb-6 relative">
+              <div className="w-36 h-36 md:w-36 md:h-36 relative shrink-0">
                 <div className="absolute inset-0 bg-blue-600 rounded-full blur-[100px] opacity-20" />
-                <img
-                  src="/brand/gaiaworks-cat.webp"
-                  alt={t.hero.brandAlt}
-                  width={224}
-                  height={224}
-                  className="w-full h-full object-contain drop-shadow-2xl relative z-10"
-                />
+                <picture>
+                  <source srcSet="/gaia-icon.webp" type="image/webp" />
+                  <img
+                    src="/gaia-icon.png"
+                    alt={t.hero.brandAlt}
+                    width={224}
+                    height={224}
+                    className="w-full h-full object-contain drop-shadow-2xl relative z-10"
+                  />
+                </picture>
               </div>
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4">
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tight text-white mb-5 md:mb-0">
                 <span className="text-gradient">Gaia Works</span>
               </h1>
             </motion.div>
