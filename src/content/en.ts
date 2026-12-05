@@ -8,7 +8,7 @@ export const enSite = {
   meta: {
     title: 'Gaia Works — technology that makes everyday work simpler',
     description:
-      'Product and research studio working with artificial intelligence. We build Negócio de Bolso (management software for micro-entrepreneurs), Mali Thai (Thai for Portuguese speakers) and research in assisted automation. Founded in 2023 in Brazil.',
+      'Product and research studio working with artificial intelligence. We build Negócio de Bolso (management software for micro-entrepreneurs), Mali Thai (Thai for Portuguese speakers) and research in assisted automation. Founded in 2025 in Brazil.',
   },
   ui: {
     navAria: 'Page navigation',
@@ -45,7 +45,7 @@ export const enSite = {
     name: 'Francisco Oliveira',
     role: 'Founder, sole owner and technical lead',
     paragraphs: [
-      'Francisco Oliveira is a software engineer and a postgraduate student in artificial intelligence. He founded Gaia Works in 2023 and is responsible for every part of the company: product definition, architecture and development, infrastructure, store publishing and user support.',
+      'Francisco Oliveira is a software engineer and a postgraduate student in artificial intelligence. He founded Gaia Works on June 12, 2025 and is responsible for every part of the company: product definition, architecture and development, infrastructure, store publishing and user support.',
       'In practice, that means he is the author of Negócio de Bolso and Mali Thai, the decision-maker on technical matters, the contact point for personal data matters, and the contact for users, partners and authorities.',
       'Gaia Works is a Brazilian sole proprietorship (MEI — individual micro-entrepreneur). It has no co-founders, no employees, no contractors with a permanent engagement, and no investors. The company is bootstrapped and the entire operation is run by the founder.',
     ],
@@ -113,7 +113,7 @@ export const enSite = {
       { label: 'Legal entity', value: '50.643.283 JOAO FRANCISCO DE OLIVEIRA NETO' },
       { label: 'Trade name', value: 'Gaia Works' },
       { label: 'CNPJ (Brazilian company registry)', value: '50.643.283/0001-68' },
-      { label: 'Active since', value: '2023' },
+      { label: 'Active since', value: '2025' },
       { label: 'Address', value: 'Rua Arcanjo Cândido da Silva, 702 — Praia de Fora, Palhoça/SC, 88138-300, Brazil' },
     ],
     phoneLabel: 'Phone',
@@ -123,7 +123,7 @@ export const enSite = {
     email: 'contato@gaiaworks.com.br',
   },
   footer: {
-    line: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brazil · Since 2023',
+    line: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brazil · Since 2025',
     termsHref: '/en/termos/',
     privacyHref: '/en/privacidade/',
     email: 'contato@gaiaworks.com.br',

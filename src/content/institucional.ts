@@ -32,7 +32,7 @@ export const FOUNDER = {
   name: 'Francisco Oliveira',
   role: 'fundador, único sócio e responsável técnico',
   paragraphs: [
-    'Francisco Oliveira é engenheiro de software e pós-graduando em inteligência artificial. Fundou a Gaia Works em 2023 e responde por todas as frentes da empresa: definição de produto, arquitetura e desenvolvimento, infraestrutura, publicação nas lojas e atendimento aos usuários.',
+    'Francisco Oliveira é engenheiro de software e pós-graduando em inteligência artificial. Fundou a Gaia Works em 12 de junho de 2025 e responde por todas as frentes da empresa: definição de produto, arquitetura e desenvolvimento, infraestrutura, publicação nas lojas e atendimento aos usuários.',
     'Na prática, isso significa que ele é o autor do Negócio de Bolso e do Mali Thai, o responsável pelas decisões técnicas e o ponto de contato para dados pessoais, além de ser o contato para usuários, parceiros e autoridades.',
     'A Gaia Works é uma empresa individual: não possui outros sócios, empregados ou prestadores com vínculo permanente. Toda a operação é conduzida pelo fundador.',
   ],
@@ -65,7 +65,7 @@ export const GAIA_VISION = {
     'Frente de pesquisa e desenvolvimento em automação cognitiva: agentes capazes de operar interfaces gráficas e executar tarefas repetitivas em Android e Linux, com supervisão humana. É pesquisa aplicada, sem produto comercial lançado.',
 };
 
-export const FOOTER_LINE = 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brasil · Desde 2023';
+export const FOOTER_LINE = 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brasil · Desde 2025';
 
 export const MALI_STATUS =
   'Em desenvolvimento e testes. Ainda não publicado na Google Play.';

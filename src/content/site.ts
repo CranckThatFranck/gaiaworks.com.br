@@ -14,7 +14,7 @@ export const GAIA = {
   address: 'Rua Arcanjo Cândido da Silva 702, Praia de Fora, Palhoça - SC, CEP 88138-300, Brasil',
   phone: '+55 48 93618-5461',
   phoneHref: '+5548936185461',
-  founded: '2023',
+  founded: '2025',
   /** Ponto de contato para dados pessoais — MEI sem nomeação formal de DPO. */
   dataContact: 'Francisco Oliveira — contato@gaiaworks.com.br',
 };

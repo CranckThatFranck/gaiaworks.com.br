@@ -138,7 +138,7 @@ const PT = {
   navAria: 'Links legais',
   navLinks: '<a href="/privacidade">Privacidade</a><a href="/termos">Termos de Uso</a>',
   eyebrow: 'Documento legal',
-  footerLine: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brasil · Desde 2023',
+  footerLine: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brasil · Desde 2025',
   footerLinks: '<a href="/privacidade">Privacidade</a> · <a href="/termos">Termos de Uso</a> · contato@gaiaworks.com.br',
 };
 
@@ -148,7 +148,7 @@ const EN = {
   navAria: 'Legal links',
   navLinks: '<a href="/en/privacidade">Privacy Policy</a><a href="/en/termos">Terms of Service</a>',
   eyebrow: 'Legal document',
-  footerLine: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brazil · Since 2023',
+  footerLine: 'Gaia Works · CNPJ 50.643.283/0001-68 · Palhoça/SC, Brazil · Since 2025',
   footerLinks: '<a href="/en/privacidade">Privacy Policy</a> · <a href="/en/termos">Terms of Service</a> · contato@gaiaworks.com.br',
 };
 
