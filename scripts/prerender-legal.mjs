@@ -45,7 +45,7 @@ console.log('prerender: dist/index.html (EN) -> ' + enHtml.length + ' bytes');
 // PT em /pt/
 const TITLE_PT = 'Gaia Works — tecnologia que simplifica o dia a dia';
 const DESC_PT =
-  'Estúdio de produto e pesquisa em inteligência artificial. Criamos o Negócio de Bolso (gestão para microempreendedores), o Mali Thai (tailandês para lusófonos) e pesquisa em automação assistida. Fundada em 2023, no Brasil.';
+  'Estúdio de produto e pesquisa em inteligência artificial. Criamos o Negócio de Bolso (gestão para microempreendedores), o Mali Thai (tailandês para lusófonos) e pesquisa em automação assistida. Fundada em 2025, no Brasil.';
 
 let ptHtml = baseHtml
   .replace('<html lang="en">', '<html lang="pt-BR">')
