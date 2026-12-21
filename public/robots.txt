@@ -1,3 +1,8 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /src/
+Disallow: /assets/
+
 User-agent: *
 Allow: /
 Disallow: /404.html

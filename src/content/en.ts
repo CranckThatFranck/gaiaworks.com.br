@@ -8,7 +8,7 @@ export const enSite = {
   meta: {
     title: 'Gaia Works — technology that makes everyday work simpler',
     description:
-      'Product and research studio working with artificial intelligence. We build Negócio de Bolso (management software for micro-entrepreneurs), Mali Thai (Thai for Portuguese speakers) and research in assisted automation. Founded in 2025 in Brazil.',
+      'Early-stage AI technology startup building scalable, proprietary software products. Negócio de Bolso: offline-first SaaS for micro-entrepreneurs (Android + web). Mali Thai: AI-powered language learning app. Gaia Vision AI: cognitive automation research. Founded 2025, Palhoça, Brazil.',
   },
   ui: {
     navAria: 'Page navigation',
@@ -27,8 +27,8 @@ export const enSite = {
     brandAlt: 'Gaia Works',
     title: 'Technology that makes everyday work simpler.',
     paragraphs: [
-      "Gaia Works is a product and research studio working with artificial intelligence. We build software for concrete problems: the small business owner who needs to sell and keep track of cash, the person who wants to learn a language without English-only material, and the automation of repetitive tasks that consume the time of people who produce.",
-      "Our purpose is research and technology that make people's lives easier. We treat business as a means, not an end: every product starts from a real problem observed up close, is built with engineering care, and is maintained sustainably.",
+      "Gaia Works is an early-stage AI technology startup that builds and operates its own scalable, proprietary software products, working with artificial intelligence. We build software for concrete problems: the small business owner who needs to sell and keep track of cash, the person who wants to learn a language without English-only material, and the automation of repetitive tasks that consume the time of people who produce.",
+      "Our purpose is research and technology that make people's lives easier. We treat business as a means, not an end: every product starts from a real problem observed up close, is built with engineering care, and is designed to scale to thousands of users.",
     ],
     ctaPrimary: { label: 'See our products', href: '#products' },
     ctaSecondary: { label: 'Meet the founder', href: '#founding-team' },
@@ -36,7 +36,7 @@ export const enSite = {
   about: {
     heading: 'What we do',
     paragraphs: [
-      "Gaia Works builds and operates its own software products, with applied research in artificial intelligence as the technical foundation. We work in short cycles and hold three things as non-negotiable: the product must work without relying on a stable connection, the user's data belongs to the user, and the interface must be understandable without a manual.",
+      "Gaia Works builds and operates its own proprietary, scalable software products, with applied research in artificial intelligence as the technical foundation. We work in short cycles and hold three things as non-negotiable: the product must work without relying on a stable connection, the user's data belongs to the user, and the interface must be understandable without a manual.",
       'Part of our time goes to research that has not yet become a product — AI-assisted automation, models that run on the device itself, and ways to reduce friction between software and everyday tasks. The technical decisions behind our commercial products come from that work.',
     ],
   },
@@ -69,7 +69,7 @@ export const enSite = {
         tagline: 'management software for micro-entrepreneurs',
         paragraphs: [
           'Management software for micro-entrepreneurs, freelancers and small businesses, available for Android and web. It brings point of sale, inventory control, customer records, credit sales, service scheduling and financial reports into a single application that works without an internet connection and syncs when the connection returns.',
-          "The free plan covers up to 100 products and 100 customers. The Premium plan adds unlimited records, a web dashboard, multi-user access and Gê, an AI assistant that analyses product margins and projects cash flow from the business's real data.",
+          "The free plan covers up to 100 products and 100 customers. The Premium plan adds unlimited records, a web dashboard, multi-user access and Gê, an AI assistant that analyses product margins and projects cash flow from the business's real data. Built on a scalable freemium SaaS model, Negócio de Bolso is designed to serve Brazil's large micro-entrepreneur market with a clear growth trajectory across Android and web.",
         ],
         href: 'https://negociodebolso.com',
         linkLabel: 'Learn more',
@@ -99,7 +99,8 @@ export const enSite = {
     heading: 'How the company is funded',
     paragraphs: [
       'Gaia Works is a sole proprietorship, funded by its founder, with product revenue fully reinvested in development, infrastructure and maintenance of what is already live.',
-      'That arrangement sets our pace: few fronts, done in depth, with no rush to scale.',
+      'That arrangement sets our pace: few fronts, done in depth, with an eye on sustainable growth and open to strategic investment as the products reach scale.',
+      'As a technology startup, Gaia Works is actively developing the roadmap and foundation to pursue pre-seed investment as Negócio de Bolso reaches its next growth milestone.',
     ],
   },
   contact: {
