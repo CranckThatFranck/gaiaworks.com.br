@@ -4,11 +4,11 @@
  */
 
 export const HOME = {
-  eyebrow: 'Estúdio de produto e pesquisa em inteligência artificial',
+  eyebrow: 'Startup de tecnologia em inteligência artificial',
   headline: 'Tecnologia que simplifica o dia a dia de quem trabalha.',
   paragraphs: [
-    'A Gaia Works é um estúdio de produto e pesquisa em inteligência artificial. Construímos software para problemas concretos: o microempreendedor que precisa vender e controlar o caixa, a pessoa que quer aprender um idioma sem depender de material em inglês, e a automação de tarefas repetitivas que consomem o tempo de quem produz.',
-    'Nosso propósito é pesquisa e tecnologia que facilitem a vida das pessoas. Tratamos o negócio como meio, não como fim: cada produto nasce de um problema real observado de perto, é construído com cuidado de engenharia e é mantido de forma sustentável.',
+    'A Gaia Works é uma startup de tecnologia em estágio inicial que desenvolve e opera seus próprios produtos de software escaláveis e proprietários com base em inteligência artificial aplicada. Construímos software para problemas concretos: o microempreendedor que precisa vender e controlar o caixa, a pessoa que quer aprender um idioma sem depender de material em inglês, e a automação de tarefas repetitivas que consomem o tempo de quem produz.',
+    'Nosso propósito é pesquisa e tecnologia que facilitem a vida das pessoas. Tratamos o negócio como meio, não como fim: cada produto nasce de um problema real observado de perto, é construído com cuidado de engenharia e é projetado para escalar para milhares de usuários.',
   ],
   links: [
     { label: 'Conhecer os produtos', href: '#produtos' },
@@ -19,9 +19,9 @@ export const HOME = {
 
 export const ABOUT = {
   eyebrow: 'O que fazemos',
-  title: 'Produtos próprios, com pesquisa aplicada como base',
+  title: 'Produtos escaláveis e proprietários, com pesquisa aplicada como base',
   paragraphs: [
-    'A Gaia Works desenvolve e opera produtos de software próprios, com pesquisa aplicada em inteligência artificial como base técnica. Trabalhamos em ciclos curtos, com atenção a três coisas que consideramos inegociáveis: o produto funcionar sem depender de conexão estável, o dado do usuário pertencer ao usuário, e a interface ser compreensível sem manual.',
+    'A Gaia Works desenvolve e opera produtos de software próprios, escaláveis e proprietários, com pesquisa aplicada em inteligência artificial como base técnica. Trabalhamos em ciclos curtos, com atenção a três coisas que consideramos inegociáveis: o produto funcionar sem depender de conexão estável, o dado do usuário pertencer ao usuário, e a interface ser compreensível sem manual.',
     'Parte do nosso tempo é dedicada a pesquisa que ainda não virou produto — investigação de automação assistida por IA, modelos que rodam no próprio aparelho e formas de reduzir o atrito entre software e tarefas cotidianas. É desse trabalho que saem as decisões técnicas dos produtos comerciais.',
   ],
 };
@@ -51,10 +51,11 @@ export const FOUNDER = {
 
 export const FUNDING = {
   eyebrow: 'Como a empresa se sustenta',
-  title: 'Receita reinvestida, ritmo sustentável',
+  title: 'Crescimento sustentável, abertos a investimento estratégico',
   paragraphs: [
     'A Gaia Works é uma empresa individual, sustentada pelo próprio fundador, com a receita dos produtos integralmente reinvestida no desenvolvimento, na infraestrutura e na manutenção do que já está no ar.',
-    'Esse arranjo define nosso ritmo: poucas frentes, feitas com profundidade, sem pressa de escalar.',
+    'Esse arranjo define nosso ritmo: poucas frentes, feitas com profundidade, com foco em crescimento sustentável e abertura a investimento estratégico à medida que os produtos atingem escala.',
+    'Como startup de tecnologia, a Gaia Works está desenvolvendo ativamente o roadmap e a base para buscar um investimento pré-seed conforme o Negócio de Bolso atinge seu próximo marco de crescimento.',
   ],
 };
 

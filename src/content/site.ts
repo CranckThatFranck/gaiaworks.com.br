@@ -25,7 +25,7 @@ export const NDB = {
   eyebrow: 'Produto principal',
   headline: 'Negócio de Bolso — a gestão do seu negócio, do jeito profissional.',
   subheadline:
-    'Frente de caixa, estoque, clientes e finanças em um único sistema que funciona mesmo sem internet — no celular e no painel web, com o Gê, seu copiloto de IA, analisando seus números.',
+    'Frente de caixa, estoque, clientes e finanças em um único sistema que funciona mesmo sem internet — no celular e no painel web, com o Gê, seu copiloto de IA, analisando seus números. Construído sobre um modelo SaaS freemium escalável, o Negócio de Bolso foi projetado para atender o grande mercado brasileiro de microempreendedores com uma trajetória clara de crescimento no Android e na web.',
   url: 'https://negociodebolso.com',
   playStore:
     'https://play.google.com/store/apps/details?id=com.negociodebolso.app',
